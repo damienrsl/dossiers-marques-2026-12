@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
 <title>On (On Holding AG) · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur. L'important se reconnaît par le verre, le dégradé et l'aura grise qui bouge. */
-:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#8a8a8a;--trait:rgba(10,10,10,.09);--blanc:#fff;
+:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#6b6b6b;--trait:rgba(10,10,10,.09);--blanc:#fff;
 --ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121 24.4%,1.137 26.3%,1.131 28.6%,1.103 31.5%,1.014 38.2%,.981 42.4%,.966 46.5%,.968 52.2%,1.002 66.2%,1.004 75%,1);
 --doux:cubic-bezier(.2,.8,.2,1)}
 @view-transition{navigation:auto}
@@ -28,21 +28,22 @@ p+p{margin-top:10px}
 ul,ol{padding-left:20px}
 li{margin:0 0 10px}
 li::marker{color:var(--gris-clair)}
-li a,p a{font-size:.88em;color:var(--gris)}
+li a,p a{font-size:.88em;color:var(--gris);padding:10px 0}
 .liste .carte{color:var(--noir);font-size:inherit}
 code{font:14px ui-monospace,Menlo,monospace;background:rgba(10,10,10,.05);padding:1px 5px;border-radius:6px}
 /* blocs : sans cadre, séparés par un fin trait */
 .bloc{padding:26px 2px;border-top:1px solid var(--trait);position:relative}
-.sources li{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
-.sources li a{font-size:13px}
+.sources li{font-size:14px;margin:0;overflow-wrap:anywhere}
+.sources li a{font-size:14px;display:inline-block;padding:11px 0}
 /* élément clé : verre dépoli simulé (sans backdrop-filter) + aura grise qui bouge derrière */
 .cle{position:relative;isolation:isolate;border:1px solid rgba(10,10,10,.08);border-radius:24px;padding:24px 20px;margin:8px -6px 26px;
-background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.8));
 box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -24px rgba(0,0,0,.28)}
-.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;border-radius:40%;
-background:radial-gradient(42% 46% at 30% 35%,rgba(10,10,10,.16),transparent 70%),radial-gradient(38% 40% at 72% 62%,rgba(10,10,10,.11),transparent 72%),radial-gradient(30% 34% at 55% 20%,rgba(120,120,120,.12),transparent 70%);
-animation:aura 14s ease-in-out infinite alternate;will-change:transform}
-@keyframes aura{0%{transform:translate3d(-4%,-2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,3%,0) rotate(8deg) scale(1.06)}100%{transform:translate3d(-2%,4%,0) rotate(-6deg) scale(.97)}}
+.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;
+background:radial-gradient(27% 30% at 30% 35%,rgba(10,10,10,.24),transparent),radial-gradient(25% 28% at 72% 66%,rgba(10,10,10,.17),transparent),radial-gradient(20% 22% at 56% 26%,rgba(90,90,90,.16),transparent);
+animation:aura 22s ease-in-out infinite alternate}
+.aura.pause{animation-play-state:paused}
+@keyframes aura{0%{transform:translate3d(-5%,-3%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-2%,5%,0) scale(.96)}}
 .cle h2{font-size:22px}
 .cle ol>li{font-size:17px;margin-bottom:14px}
 /* index : la liste */
@@ -52,24 +53,39 @@ animation:aura 14s ease-in-out infinite alternate;will-change:transform}
 .carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:18px;text-decoration:none;
 transition:transform .5s var(--ressort),background-color .25s var(--doux)}
 .liste li+li .carte{border-top:1px solid var(--trait);border-radius:0 0 18px 18px}
-.carte:hover{background:rgba(10,10,10,.035)}
+@media (hover:hover){.carte:hover{background:rgba(10,10,10,.035)}}
 .carte:active{transform:scale(.975);transition-duration:.12s}
 .nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .nb{font-size:13px;color:var(--gris-clair);align-self:center;white-space:nowrap}
-.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .fait a{text-decoration:none;pointer-events:none}
-.carte::after{content:"→";position:absolute;opacity:0}
+.nb::after{content:" →"}
 footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 /* entrée des pages */
-.tete,.bloc{animation:monte .8s var(--ressort) both}
-.bloc{animation-delay:.08s}
+.tete,.cle{animation:monte .8s var(--ressort) both}
+.cle{animation-delay:.08s}
+@supports (animation-timeline:view()){.bloc:not(.cle){animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @keyframes monte{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--doux)}
 :focus-visible{outline:2px solid var(--noir);outline-offset:3px;border-radius:10px}
+@media (max-width:480px){.cle{margin:8px -8px 24px;padding:20px 14px}.liste{padding:4px}.carte{padding:16px 8px}}
 @media (min-width:900px){body{font-size:18px;padding-top:48px}.cle{margin-left:-24px;margin-right:-24px;padding:32px 28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head>
-<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>On (On Holding AG)</h1><p class="meta">13 sources · chaque fait a sa source · <a href="#faits">Les 3 faits</a></p></header><section class="bloc"><h2>1. Identité et propriété</h2>
+<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>On (On Holding AG)</h1><p class="meta">13 sources · chaque fait a sa source · les 3 faits d’abord</p></header><section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
+<ol>
+<li>Environ 90 % des chaussures On sont fabriquées au Vietnam, alors que le 20-F dit que tous les produits sont « conçus en Suisse » ; la marque se présente comme suisse — <a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a></li>
+<li>Marge brute 2025 de 62,8 %, en hausse (60,6 % en 2024), sur 3,0 milliards de CHF de ventes — <a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a></li>
+<li>Pour une Cloud 6 vendue 160 €, le labo RunRepeat juge la hausse de prix par rapport à la Cloud 5 (140 $ → 160 $) sans justification, pour des changements minimes — <a href="https://runrepeat.com/on-cloud-6" target="_blank" rel="noopener">RunRepeat</a></li>
+</ol>
+<p><strong>Verdict (avis de Claude, à relire)</strong> : la Cloud 6 vaut son prix seulement si tu veux un modèle de ville léger et facile à enfiler ; le labo la note 80/100 et juge le prix trop haut face à la concurrence. Preuves minces sur le coût réel (aucune donnée matière, une seule estimation de presse sur un autre modèle) et aucun prix de 2016 ou 2021 retrouvé.</p>
+<p><strong>Ce qui manque pour aller plus loin</strong></p>
+<ul>
+<li>Prix FR de la Cloud en 2016 et 2021 : archive.org ne rend pas le prix (page chargée par script) ; chercher un revendeur archivé (i-run, Alltricks) ou un communiqué de lancement.</li>
+<li>Part exacte de Federer : à chercher dans un dépôt SEC (13G/13D) ou une source presse primaire.</li>
+<li>Prix de la Cloud 6 Waterproof (180 €) et du Cloudmonster à revérifier à l'écran ; rapport d'impact On (liste des usines) non ouvert.</li>
+</ul>
+</section><section class="bloc"><h2>1. Identité et propriété</h2>
 <ul>
 <li>Nom légal On Holding AG, nom commercial « On ». Fondée sous le nom On AG en 2010. On Holding AG est constituée en Suisse en 2012 comme société holding. Siège à Zurich. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">Rapport annuel 20-F 2025, sec.gov</a>, déposé le 03/03/2026, consulté le 08/12/2026)</li>
 <li>Cofondateurs cités au 20-F : David Allemann et Caspar Coppetti (co-présidents exécutifs), Olivier Bernhard (administrateur exécutif, ancien athlète). Directeur général et financier : Martin Hoffmann. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
@@ -124,20 +140,7 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li>Non vérifié : Fashion Transparency Index, Remake, Safety Gate. Non cherchés.</li>
 </ul>
 </section>
-<section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
-<ol>
-<li>Environ 90 % des chaussures On sont fabriquées au Vietnam, alors que le 20-F dit que tous les produits sont « conçus en Suisse » ; la marque se présente comme suisse — <a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a></li>
-<li>Marge brute 2025 de 62,8 %, en hausse (60,6 % en 2024), sur 3,0 milliards de CHF de ventes — <a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a></li>
-<li>Pour une Cloud 6 vendue 160 €, le labo RunRepeat juge la hausse de prix par rapport à la Cloud 5 (140 $ → 160 $) sans justification, pour des changements minimes — <a href="https://runrepeat.com/on-cloud-6" target="_blank" rel="noopener">RunRepeat</a></li>
-</ol>
-<p><strong>Verdict (avis de Claude, à relire)</strong> : la Cloud 6 vaut son prix seulement si tu veux un modèle de ville léger et facile à enfiler ; le labo la note 80/100 et juge le prix trop haut face à la concurrence. Preuves minces sur le coût réel (aucune donnée matière, une seule estimation de presse sur un autre modèle) et aucun prix de 2016 ou 2021 retrouvé.</p>
-<p><strong>Ce qui manque pour aller plus loin</strong></p>
-<ul>
-<li>Prix FR de la Cloud en 2016 et 2021 : archive.org ne rend pas le prix (page chargée par script) ; chercher un revendeur archivé (i-run, Alltricks) ou un communiqué de lancement.</li>
-<li>Part exacte de Federer : à chercher dans un dépôt SEC (13G/13D) ou une source presse primaire.</li>
-<li>Prix de la Cloud 6 Waterproof (180 €) et du Cloudmonster à revérifier à l'écran ; rapport d'impact On (liste des usines) non ouvert.</li>
-</ul>
-</section>
+
 <section class="bloc sources" id="sources"><h2>Sources</h2>
 <ul>
 <li><a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">www.sec.gov</a></li>
@@ -154,4 +157,4 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li><a href="https://press.on-running.com/union-members-reinstated-at-indonesian-supplier-following-supply-chain-labor-allegations" target="_blank" rel="noopener">press.on-running.com</a></li>
 <li><a href="https://bhr.stern.nyu.edu/quick-take/why-roger-federer-finds-his-brand-in-the-crossfire-2/" target="_blank" rel="noopener">bhr.stern.nyu.edu</a></li>
 </ul>
-</section></main></body></html>
+</section></main><script>(()=>{const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("pause",!x.isIntersecting)));document.querySelectorAll(".aura").forEach(a=>io.observe(a))})()</script></body></html>

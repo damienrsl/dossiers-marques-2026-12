@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
 <title>Carhartt WIP · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur. L'important se reconnaît par le verre, le dégradé et l'aura grise qui bouge. */
-:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#8a8a8a;--trait:rgba(10,10,10,.09);--blanc:#fff;
+:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#6b6b6b;--trait:rgba(10,10,10,.09);--blanc:#fff;
 --ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121 24.4%,1.137 26.3%,1.131 28.6%,1.103 31.5%,1.014 38.2%,.981 42.4%,.966 46.5%,.968 52.2%,1.002 66.2%,1.004 75%,1);
 --doux:cubic-bezier(.2,.8,.2,1)}
 @view-transition{navigation:auto}
@@ -28,21 +28,22 @@ p+p{margin-top:10px}
 ul,ol{padding-left:20px}
 li{margin:0 0 10px}
 li::marker{color:var(--gris-clair)}
-li a,p a{font-size:.88em;color:var(--gris)}
+li a,p a{font-size:.88em;color:var(--gris);padding:10px 0}
 .liste .carte{color:var(--noir);font-size:inherit}
 code{font:14px ui-monospace,Menlo,monospace;background:rgba(10,10,10,.05);padding:1px 5px;border-radius:6px}
 /* blocs : sans cadre, séparés par un fin trait */
 .bloc{padding:26px 2px;border-top:1px solid var(--trait);position:relative}
-.sources li{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
-.sources li a{font-size:13px}
+.sources li{font-size:14px;margin:0;overflow-wrap:anywhere}
+.sources li a{font-size:14px;display:inline-block;padding:11px 0}
 /* élément clé : verre dépoli simulé (sans backdrop-filter) + aura grise qui bouge derrière */
 .cle{position:relative;isolation:isolate;border:1px solid rgba(10,10,10,.08);border-radius:24px;padding:24px 20px;margin:8px -6px 26px;
-background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.8));
 box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -24px rgba(0,0,0,.28)}
-.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;border-radius:40%;
-background:radial-gradient(42% 46% at 30% 35%,rgba(10,10,10,.16),transparent 70%),radial-gradient(38% 40% at 72% 62%,rgba(10,10,10,.11),transparent 72%),radial-gradient(30% 34% at 55% 20%,rgba(120,120,120,.12),transparent 70%);
-animation:aura 14s ease-in-out infinite alternate;will-change:transform}
-@keyframes aura{0%{transform:translate3d(-4%,-2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,3%,0) rotate(8deg) scale(1.06)}100%{transform:translate3d(-2%,4%,0) rotate(-6deg) scale(.97)}}
+.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;
+background:radial-gradient(27% 30% at 30% 35%,rgba(10,10,10,.24),transparent),radial-gradient(25% 28% at 72% 66%,rgba(10,10,10,.17),transparent),radial-gradient(20% 22% at 56% 26%,rgba(90,90,90,.16),transparent);
+animation:aura 22s ease-in-out infinite alternate}
+.aura.pause{animation-play-state:paused}
+@keyframes aura{0%{transform:translate3d(-5%,-3%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-2%,5%,0) scale(.96)}}
 .cle h2{font-size:22px}
 .cle ol>li{font-size:17px;margin-bottom:14px}
 /* index : la liste */
@@ -52,24 +53,39 @@ animation:aura 14s ease-in-out infinite alternate;will-change:transform}
 .carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:18px;text-decoration:none;
 transition:transform .5s var(--ressort),background-color .25s var(--doux)}
 .liste li+li .carte{border-top:1px solid var(--trait);border-radius:0 0 18px 18px}
-.carte:hover{background:rgba(10,10,10,.035)}
+@media (hover:hover){.carte:hover{background:rgba(10,10,10,.035)}}
 .carte:active{transform:scale(.975);transition-duration:.12s}
 .nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .nb{font-size:13px;color:var(--gris-clair);align-self:center;white-space:nowrap}
-.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .fait a{text-decoration:none;pointer-events:none}
-.carte::after{content:"→";position:absolute;opacity:0}
+.nb::after{content:" →"}
 footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 /* entrée des pages */
-.tete,.bloc{animation:monte .8s var(--ressort) both}
-.bloc{animation-delay:.08s}
+.tete,.cle{animation:monte .8s var(--ressort) both}
+.cle{animation-delay:.08s}
+@supports (animation-timeline:view()){.bloc:not(.cle){animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @keyframes monte{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--doux)}
 :focus-visible{outline:2px solid var(--noir);outline-offset:3px;border-radius:10px}
+@media (max-width:480px){.cle{margin:8px -8px 24px;padding:20px 14px}.liste{padding:4px}.carte{padding:16px 8px}}
 @media (min-width:900px){body{font-size:18px;padding-top:48px}.cle{margin-left:-24px;margin-right:-24px;padding:32px 28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head>
-<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>Carhartt WIP</h1><p class="meta">14 sources · chaque fait a sa source · <a href="#faits">Les 3 faits</a></p></header><section class="bloc"><h2>1. Identité et propriété</h2>
+<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>Carhartt WIP</h1><p class="meta">14 sources · chaque fait a sa source · les 3 faits d’abord</p></header><section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
+<ol>
+<li>Sur 2 300 employés, 1 200 travaillent dans 3 sites de production détenus par le groupe WIP à Monastir (Tunisie), hub ouvert dès 1993, alors que la marque est vendue comme américaine. — <a href="https://cdn.shopify.com/s/files/1/2193/5809/files/Statement_on_Supply_Chain_Due_Diligence_2023_internet_version.pdf" target="_blank" rel="noopener">source</a></li>
+<li>Carhartt WIP et Carhartt Inc. sont deux sociétés distinctes liées par une licence ; en 2025 Carhartt Inc. a demandé publiquement à ne pas être confondue avec WIP. — <a href="https://fashionunited.com/news/fashion/carhartt-does-not-want-to-be-confused-with-carhartt-wip-clothing-must-perform-not-pose/2025051365990" target="_blank" rel="noopener">source</a></li>
+<li>Même grammage (12 oz) et même double épaisseur aux genoux : 129 € en France chez WIP contre $64,99 à $69,99 pour le B01 de Carhartt Inc. aux États-Unis. — <a href="https://www.carhartt-wip.com/fr-fr/p/double-knee-pant-black-rinsed-1313" target="_blank" rel="noopener">source WIP</a> et <a href="https://web.archive.org/web/20260307211320id_/https://www.carhartt.com/product/106679/iconic-b01-firm-duck-double-front-dungaree" target="_blank" rel="noopener">source Carhartt Inc.</a></li>
+</ol>
+<p><strong>Verdict (avis de Claude, à relire)</strong> : vaut son prix seulement si tu veux la coupe et le coton bio de WIP ; si tu cherches la même toile 12 oz, le B01 de Carhartt Inc. coûte à peu près la moitié, mais les preuves sont minces (pas d'usine ni de coût de fabrication vérifiés, pas d'historique de prix, comparaison entre deux modèles non identiques).</p>
+<p><strong>Ce qui manque pour aller plus loin</strong></p>
+<ul>
+<li>Prix du Double Knee WIP en 2015 et 2020 (archive.org n'a rien donné) et prix du jour à revérifier à l'écran ; prix B01 en France ou convertis.</li>
+<li>Pays de fabrication réel du Double Knee WIP (étiquette) et du B01 ; liste d'usines Open Supply Hub (compte nécessaire).</li>
+<li>Structure de propriété de WIP Trading AG (registre suisse) et conditions de la licence.</li>
+</ul>
+</section><section class="bloc"><h2>1. Identité et propriété</h2>
 <ul>
 <li>Carhartt Inc. : entreprise américaine fondée en 1889, siège à Dearborn (Michigan), toujours détenue par les descendants du fondateur Hamilton Carhartt. (<a href="https://imgcdn.carhartt.com/is/content/Carhartt/Public%20Transparency%20Statement%20for%202024.pdf" target="_blank" rel="noopener">Carhartt, déclaration de transparence 2024</a>, consulté le 08/12/2026)</li>
 <li>Carhartt Inc. a des licenciés qui fabriquent certaines catégories de produits, et un service Licensing dédié. (<a href="https://imgcdn.carhartt.com/is/content/Carhartt/Public%20Transparency%20Statement%20for%202024.pdf" target="_blank" rel="noopener">Carhartt, déclaration de transparence 2024</a>, consulté le 08/12/2026)</li>
@@ -120,20 +136,7 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li>Litiges : Rien trouvé de fiable concernant Carhartt WIP ou Monastir (recherche web ciblée). Business &amp; Human Rights Resource Centre a des fiches sur Carhartt (Inc.), dont un cas au Myanmar, mais les pages renvoient 403 : non vérifié, non retenu.</li>
 </ul>
 </section>
-<section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
-<ol>
-<li>Sur 2 300 employés, 1 200 travaillent dans 3 sites de production détenus par le groupe WIP à Monastir (Tunisie), hub ouvert dès 1993, alors que la marque est vendue comme américaine. — <a href="https://cdn.shopify.com/s/files/1/2193/5809/files/Statement_on_Supply_Chain_Due_Diligence_2023_internet_version.pdf" target="_blank" rel="noopener">source</a></li>
-<li>Carhartt WIP et Carhartt Inc. sont deux sociétés distinctes liées par une licence ; en 2025 Carhartt Inc. a demandé publiquement à ne pas être confondue avec WIP. — <a href="https://fashionunited.com/news/fashion/carhartt-does-not-want-to-be-confused-with-carhartt-wip-clothing-must-perform-not-pose/2025051365990" target="_blank" rel="noopener">source</a></li>
-<li>Même grammage (12 oz) et même double épaisseur aux genoux : 129 € en France chez WIP contre $64,99 à $69,99 pour le B01 de Carhartt Inc. aux États-Unis. — <a href="https://www.carhartt-wip.com/fr-fr/p/double-knee-pant-black-rinsed-1313" target="_blank" rel="noopener">source WIP</a> et <a href="https://web.archive.org/web/20260307211320id_/https://www.carhartt.com/product/106679/iconic-b01-firm-duck-double-front-dungaree" target="_blank" rel="noopener">source Carhartt Inc.</a></li>
-</ol>
-<p><strong>Verdict (avis de Claude, à relire)</strong> : vaut son prix seulement si tu veux la coupe et le coton bio de WIP ; si tu cherches la même toile 12 oz, le B01 de Carhartt Inc. coûte à peu près la moitié, mais les preuves sont minces (pas d'usine ni de coût de fabrication vérifiés, pas d'historique de prix, comparaison entre deux modèles non identiques).</p>
-<p><strong>Ce qui manque pour aller plus loin</strong></p>
-<ul>
-<li>Prix du Double Knee WIP en 2015 et 2020 (archive.org n'a rien donné) et prix du jour à revérifier à l'écran ; prix B01 en France ou convertis.</li>
-<li>Pays de fabrication réel du Double Knee WIP (étiquette) et du B01 ; liste d'usines Open Supply Hub (compte nécessaire).</li>
-<li>Structure de propriété de WIP Trading AG (registre suisse) et conditions de la licence.</li>
-</ul>
-</section>
+
 <section class="bloc sources" id="sources"><h2>Sources</h2>
 <ul>
 <li><a href="https://www.carhartt-wip.com/fr-fr/p/double-knee-pant-black-rinsed-1313" target="_blank" rel="noopener">www.carhartt-wip.com</a></li>
@@ -151,4 +154,4 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li><a href="https://web.archive.org/web/20260307211320id_/https://www.carhartt.com/product/106679/iconic-b01-firm-duck-double-front-dungaree" target="_blank" rel="noopener">web.archive.org</a></li>
 <li><a href="https://web.archive.org/web/20251019212528id_/https://www.carhartt.com/product/106679/loose-fit-firm-duck-double-front-utility-work-pant" target="_blank" rel="noopener">web.archive.org</a></li>
 </ul>
-</section></main></body></html>
+</section></main><script>(()=>{const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("pause",!x.isIntersecting)));document.querySelectorAll(".aura").forEach(a=>io.observe(a))})()</script></body></html>

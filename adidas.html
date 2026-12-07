@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
 <title>adidas · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur. L'important se reconnaît par le verre, le dégradé et l'aura grise qui bouge. */
-:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#8a8a8a;--trait:rgba(10,10,10,.09);--blanc:#fff;
+:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#6b6b6b;--trait:rgba(10,10,10,.09);--blanc:#fff;
 --ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121 24.4%,1.137 26.3%,1.131 28.6%,1.103 31.5%,1.014 38.2%,.981 42.4%,.966 46.5%,.968 52.2%,1.002 66.2%,1.004 75%,1);
 --doux:cubic-bezier(.2,.8,.2,1)}
 @view-transition{navigation:auto}
@@ -28,21 +28,22 @@ p+p{margin-top:10px}
 ul,ol{padding-left:20px}
 li{margin:0 0 10px}
 li::marker{color:var(--gris-clair)}
-li a,p a{font-size:.88em;color:var(--gris)}
+li a,p a{font-size:.88em;color:var(--gris);padding:10px 0}
 .liste .carte{color:var(--noir);font-size:inherit}
 code{font:14px ui-monospace,Menlo,monospace;background:rgba(10,10,10,.05);padding:1px 5px;border-radius:6px}
 /* blocs : sans cadre, séparés par un fin trait */
 .bloc{padding:26px 2px;border-top:1px solid var(--trait);position:relative}
-.sources li{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
-.sources li a{font-size:13px}
+.sources li{font-size:14px;margin:0;overflow-wrap:anywhere}
+.sources li a{font-size:14px;display:inline-block;padding:11px 0}
 /* élément clé : verre dépoli simulé (sans backdrop-filter) + aura grise qui bouge derrière */
 .cle{position:relative;isolation:isolate;border:1px solid rgba(10,10,10,.08);border-radius:24px;padding:24px 20px;margin:8px -6px 26px;
-background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.8));
 box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -24px rgba(0,0,0,.28)}
-.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;border-radius:40%;
-background:radial-gradient(42% 46% at 30% 35%,rgba(10,10,10,.16),transparent 70%),radial-gradient(38% 40% at 72% 62%,rgba(10,10,10,.11),transparent 72%),radial-gradient(30% 34% at 55% 20%,rgba(120,120,120,.12),transparent 70%);
-animation:aura 14s ease-in-out infinite alternate;will-change:transform}
-@keyframes aura{0%{transform:translate3d(-4%,-2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,3%,0) rotate(8deg) scale(1.06)}100%{transform:translate3d(-2%,4%,0) rotate(-6deg) scale(.97)}}
+.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;
+background:radial-gradient(27% 30% at 30% 35%,rgba(10,10,10,.24),transparent),radial-gradient(25% 28% at 72% 66%,rgba(10,10,10,.17),transparent),radial-gradient(20% 22% at 56% 26%,rgba(90,90,90,.16),transparent);
+animation:aura 22s ease-in-out infinite alternate}
+.aura.pause{animation-play-state:paused}
+@keyframes aura{0%{transform:translate3d(-5%,-3%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-2%,5%,0) scale(.96)}}
 .cle h2{font-size:22px}
 .cle ol>li{font-size:17px;margin-bottom:14px}
 /* index : la liste */
@@ -52,24 +53,39 @@ animation:aura 14s ease-in-out infinite alternate;will-change:transform}
 .carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:18px;text-decoration:none;
 transition:transform .5s var(--ressort),background-color .25s var(--doux)}
 .liste li+li .carte{border-top:1px solid var(--trait);border-radius:0 0 18px 18px}
-.carte:hover{background:rgba(10,10,10,.035)}
+@media (hover:hover){.carte:hover{background:rgba(10,10,10,.035)}}
 .carte:active{transform:scale(.975);transition-duration:.12s}
 .nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .nb{font-size:13px;color:var(--gris-clair);align-self:center;white-space:nowrap}
-.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .fait a{text-decoration:none;pointer-events:none}
-.carte::after{content:"→";position:absolute;opacity:0}
+.nb::after{content:" →"}
 footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 /* entrée des pages */
-.tete,.bloc{animation:monte .8s var(--ressort) both}
-.bloc{animation-delay:.08s}
+.tete,.cle{animation:monte .8s var(--ressort) both}
+.cle{animation-delay:.08s}
+@supports (animation-timeline:view()){.bloc:not(.cle){animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @keyframes monte{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--doux)}
 :focus-visible{outline:2px solid var(--noir);outline-offset:3px;border-radius:10px}
+@media (max-width:480px){.cle{margin:8px -8px 24px;padding:20px 14px}.liste{padding:4px}.carte{padding:16px 8px}}
 @media (min-width:900px){body{font-size:18px;padding-top:48px}.cle{margin-left:-24px;margin-right:-24px;padding:32px 28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head>
-<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>adidas</h1><p class="meta">7 sources · chaque fait a sa source · <a href="#faits">Les 3 faits</a></p></header><p>Note de méthode : le site adidas.fr (403), Open Supply Hub (401) et archive.org (hors service le 08/12/2026) n'ont pas pu être ouverts. Les prix 2015-2016 et 2020-2021, le prix FR actuel et l'usine de la Samba OG sont donc <strong>non vérifiés</strong> et ne sont pas écrits comme des faits.</p>
+<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>adidas</h1><p class="meta">7 sources · chaque fait a sa source · les 3 faits d’abord</p></header><section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
+<ol>
+<li>En 2024, la vente du stock Yeezy a rapporté environ 650 M€ de revenus et environ 200 M€ de résultat opérationnel, soit environ 15 % du résultat opérationnel 2024 (1 337 M€, calcul sur les chiffres du rapport) — <a href="https://report.adidas-group.com/2025/en/group-management-report-financial-review/business-performance/income-statement.html" target="_blank" rel="noopener">rapport annuel 2025</a></li>
+<li>adidas sous-traite presque toute sa production, et sa plus grande usine ne pèse qu'environ 6 % du volume : aucune usine ne porte la marque à elle seule — <a href="https://report.adidas-group.com/2025/en/group-management-report-our-company/description-of-business-model/sourcing-and-supply-chain.html" target="_blank" rel="noopener">rapport annuel 2025, sourcing</a></li>
+<li>Fin 2022, la Samba OG affichée 110 € chez adidas se revendait jusqu'à environ 400 €, contre 80 € quelques mois plus tôt — <a href="https://www.nssmag.com/en/fashion/31627/strategy-adidas-samba" target="_blank" rel="noopener">NSS Magazine</a></li>
+</ol>
+<p><strong>Verdict (avis de Claude, à relire)</strong> : impossible de dire si la Samba OG vaut son prix : le prix FR du jour, l'historique et l'usine n'ont pas été vérifiés ; seul le test RunRepeat (cuir et daim véritables, durable, mais peu adhérente) est solide, et les preuves sur le prix restent minces.</p>
+<p><strong>Ce qui manque pour aller plus loin</strong> :</p>
+<ul>
+<li>Prix FR du jour sur adidas.fr (relevé à l'écran, avec date) et variantes de coloris.</li>
+<li>Prix 2015-2016 et 2020-2021 via archive.org quand le service est revenu (API CDX sur adidas.fr, pages Samba).</li>
+<li>Usine et pays de fabrication de la Samba OG (étiquette intérieure d'une paire, ou Open Supply Hub en navigateur) ; actionnariat d'adidas AG.</li>
+</ul>
+</section><p>Note de méthode : le site adidas.fr (403), Open Supply Hub (401) et archive.org (hors service le 08/12/2026) n'ont pas pu être ouverts. Les prix 2015-2016 et 2020-2021, le prix FR actuel et l'usine de la Samba OG sont donc <strong>non vérifiés</strong> et ne sont pas écrits comme des faits.</p>
 <section class="bloc"><h2>1. Identité et propriété</h2>
 <ul>
 <li>adidas AG, groupe coté, a réalisé 24 811 M€ de chiffre d'affaires en 2025, contre 23 683 M€ en 2024. (<a href="https://report.adidas-group.com/2025/en/group-management-report-financial-review/business-performance/income-statement.html" target="_blank" rel="noopener">rapport annuel 2025, compte de résultat</a>, consulté le 08/12/2026)</li>
@@ -115,20 +131,7 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li>Open Supply Hub : non consulté (API en 401). Autres litiges (Indonésie, Clean Clothes Campaign) vus seulement dans des résultats de recherche : non repris faute de page ouverte.</li>
 </ul>
 </section>
-<section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
-<ol>
-<li>En 2024, la vente du stock Yeezy a rapporté environ 650 M€ de revenus et environ 200 M€ de résultat opérationnel, soit environ 15 % du résultat opérationnel 2024 (1 337 M€, calcul sur les chiffres du rapport) — <a href="https://report.adidas-group.com/2025/en/group-management-report-financial-review/business-performance/income-statement.html" target="_blank" rel="noopener">rapport annuel 2025</a></li>
-<li>adidas sous-traite presque toute sa production, et sa plus grande usine ne pèse qu'environ 6 % du volume : aucune usine ne porte la marque à elle seule — <a href="https://report.adidas-group.com/2025/en/group-management-report-our-company/description-of-business-model/sourcing-and-supply-chain.html" target="_blank" rel="noopener">rapport annuel 2025, sourcing</a></li>
-<li>Fin 2022, la Samba OG affichée 110 € chez adidas se revendait jusqu'à environ 400 €, contre 80 € quelques mois plus tôt — <a href="https://www.nssmag.com/en/fashion/31627/strategy-adidas-samba" target="_blank" rel="noopener">NSS Magazine</a></li>
-</ol>
-<p><strong>Verdict (avis de Claude, à relire)</strong> : impossible de dire si la Samba OG vaut son prix : le prix FR du jour, l'historique et l'usine n'ont pas été vérifiés ; seul le test RunRepeat (cuir et daim véritables, durable, mais peu adhérente) est solide, et les preuves sur le prix restent minces.</p>
-<p><strong>Ce qui manque pour aller plus loin</strong> :</p>
-<ul>
-<li>Prix FR du jour sur adidas.fr (relevé à l'écran, avec date) et variantes de coloris.</li>
-<li>Prix 2015-2016 et 2020-2021 via archive.org quand le service est revenu (API CDX sur adidas.fr, pages Samba).</li>
-<li>Usine et pays de fabrication de la Samba OG (étiquette intérieure d'une paire, ou Open Supply Hub en navigateur) ; actionnariat d'adidas AG.</li>
-</ul>
-</section>
+
 <section class="bloc sources" id="sources"><h2>Sources</h2>
 <ul>
 <li><a href="https://report.adidas-group.com/2025/en/group-management-report-financial-review/business-performance/income-statement.html" target="_blank" rel="noopener">report.adidas-group.com</a></li>
@@ -139,4 +142,4 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li><a href="https://runrepeat.com/adidas-samba-og" target="_blank" rel="noopener">runrepeat.com</a></li>
 <li><a href="https://www.just-style.com/features/explainer-adidas-grapples-with-the-legacy-of-alleged-wage-theft-in-cambodia/" target="_blank" rel="noopener">www.just-style.com</a></li>
 </ul>
-</section></main></body></html>
+</section></main><script>(()=>{const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("pause",!x.isIntersecting)));document.querySelectorAll(".aura").forEach(a=>io.observe(a))})()</script></body></html>
