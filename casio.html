@@ -1,78 +1,91 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
-<title>Casio (angle G-Shock) · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur. L'important se reconnaît par le verre, le dégradé et l'aura grise qui bouge. */
-:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#6b6b6b;--trait:rgba(10,10,10,.09);--blanc:#fff;
+<title>Casio (angle G-Shock) · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur, ni décorative ni d'info.
+   L'élément clé (les 3 faits ; la liste sur l'index) se reconnaît par le verre, le dégradé et une aura grise qui bouge, dans le verre.
+   Pas de filter:blur / backdrop-filter / mix-blend-mode : interdits par controle-fluidite.py (pages qui ramaient sur iPhone) ; le dépoli est simulé par un voile blanc dégradé. */
+:root{--noir:#0a0a0a;--gris:#474747;--gris-clair:#595959;--trait:rgba(10,10,10,.1);--blanc:#fff;
 --ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121 24.4%,1.137 26.3%,1.131 28.6%,1.103 31.5%,1.014 38.2%,.981 42.4%,.966 46.5%,.968 52.2%,1.002 66.2%,1.004 75%,1);
 --doux:cubic-bezier(.2,.8,.2,1)}
 @view-transition{navigation:auto}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
 html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px;interpolate-size:allow-keywords}
 body{background:var(--blanc);color:var(--noir);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
 -webkit-font-smoothing:antialiased;padding:max(20px,env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
 main{max-width:720px;margin:0 auto}
-a{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,10,10,.28);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s var(--doux)}
-a:hover{text-decoration-color:var(--noir)}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,10,10,.4);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s var(--doux)}
+@media (hover:hover){a:hover{text-decoration-color:var(--noir)}}
 .retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--gris);text-decoration:none}
 .retour::before{content:"←"}
-.tete{padding:28px 2px 22px}
-.sur{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-clair)}
+.tete{padding:24px 2px 20px}
+.sur{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--gris-clair)}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-top:6px}
 .intro,.meta{color:var(--gris);margin-top:12px;max-width:34em}
 .meta{font-size:15px}
-h2{font-size:20px;letter-spacing:-.01em;line-height:1.25;margin-bottom:12px}
+h2{font-size:19px;letter-spacing:-.01em;line-height:1.25}
 h3{font-size:16px;margin:18px 0 8px}
 p,li{font-size:16px}
 p+p{margin-top:10px}
 ul,ol{padding-left:20px}
-li{margin:0 0 10px}
+li{margin:0 0 12px}
 li::marker{color:var(--gris-clair)}
-li a,p a{font-size:.88em;color:var(--gris);padding:10px 0}
-.liste .carte{color:var(--noir);font-size:inherit}
+li a,p a{font-size:.94em;color:var(--gris);padding:10px 0}
 code{font:14px ui-monospace,Menlo,monospace;background:rgba(10,10,10,.05);padding:1px 5px;border-radius:6px}
-/* blocs : sans cadre, séparés par un fin trait */
-.bloc{padding:26px 2px;border-top:1px solid var(--trait);position:relative}
+/* blocs 1 à 5 + sources : repliés, un titre par ligne, zone de tap pleine largeur */
+details.bloc{border-top:1px solid var(--trait)}
+details.bloc:last-of-type{border-bottom:1px solid var(--trait)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid var(--noir);border-bottom:1.5px solid var(--noir);transform:translateY(-3px) rotate(45deg);transition:transform .55s var(--ressort)}
+details[open]>summary::after{transform:translateY(3px) rotate(225deg)}
+summary:active{opacity:.6}
+details::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--doux),content-visibility .45s allow-discrete}
+details[open]::details-content{block-size:auto}
+.corps{padding:2px 2px 22px}
+details[open] .corps{animation:monte .5s var(--doux) both}
 .sources li{font-size:14px;margin:0;overflow-wrap:anywhere}
-.sources li a{font-size:14px;display:inline-block;padding:11px 0}
-/* élément clé : verre dépoli simulé (sans backdrop-filter) + aura grise qui bouge derrière */
-.cle{position:relative;isolation:isolate;border:1px solid rgba(10,10,10,.08);border-radius:24px;padding:24px 20px;margin:8px -6px 26px;
-background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.8));
-box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -24px rgba(0,0,0,.28)}
-.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;
-background:radial-gradient(27% 30% at 30% 35%,rgba(10,10,10,.24),transparent),radial-gradient(25% 28% at 72% 66%,rgba(10,10,10,.17),transparent),radial-gradient(20% 22% at 56% 26%,rgba(90,90,90,.16),transparent);
+.sources li a{display:inline-block;padding:12px 0;font-size:14px}
+/* élément clé : verre (voile blanc dégradé) au-dessus d'une aura grise qui bouge, contenue dans le verre */
+.cle{position:relative;isolation:isolate;overflow:clip;border:1px solid rgba(10,10,10,.1);border-radius:24px;padding:24px 20px;margin:4px -6px 22px;
+box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 20px 50px -28px rgba(0,0,0,.35)}
+.cle::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.66))}
+.aura{position:absolute;inset:0;z-index:-2;pointer-events:none;contain:paint;will-change:transform;
+background:radial-gradient(34% 30% at 22% 18%,rgba(10,10,10,.32),transparent),radial-gradient(32% 30% at 82% 62%,rgba(10,10,10,.24),transparent),radial-gradient(26% 24% at 46% 92%,rgba(10,10,10,.2),transparent);
 animation:aura 22s ease-in-out infinite alternate}
 .aura.pause{animation-play-state:paused}
-@keyframes aura{0%{transform:translate3d(-5%,-3%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-2%,5%,0) scale(.96)}}
-.cle h2{font-size:22px}
-.cle ol>li{font-size:17px;margin-bottom:14px}
+@keyframes aura{0%{transform:translate3d(-6%,-4%,0) scale(1)}50%{transform:translate3d(5%,4%,0) scale(1.1)}100%{transform:translate3d(-3%,6%,0) scale(.95)}}
+.cle h2{font-size:22px;margin-bottom:14px}
+.cle ol>li{font-size:17px;margin-bottom:16px}
+.cle p:has(>strong:first-child){margin-top:14px}
+.cle ul li{font-size:15px;color:var(--gris)}
 /* index : la liste */
-.liste{padding:8px}
+.liste{padding:6px}
 .liste ol{list-style:none;padding:0}
-.liste li{margin:0;animation:monte .7s var(--ressort) both;animation-delay:calc(var(--i)*45ms)}
-.carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:18px;text-decoration:none;
+.liste li{margin:0;animation:monte-o .4s var(--doux) both,monte-t .6s var(--ressort) both;animation-delay:calc(var(--i)*30ms)}
+.carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:16px;color:var(--noir);text-decoration:none;
 transition:transform .5s var(--ressort),background-color .25s var(--doux)}
-.liste li+li .carte{border-top:1px solid var(--trait);border-radius:0 0 18px 18px}
-@media (hover:hover){.carte:hover{background:rgba(10,10,10,.035)}}
+.liste li+li{border-top:1px solid var(--trait)}
+@media (hover:hover){.carte:hover{background:rgba(255,255,255,.7);transform:translate3d(0,-2px,0)}}
 .carte:active{transform:scale(.975);transition-duration:.12s}
 .nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
-.nb{font-size:13px;color:var(--gris-clair);align-self:center;white-space:nowrap}
-.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.fait a{text-decoration:none;pointer-events:none}
+.nb{font-size:14px;color:var(--gris-clair);align-self:center;white-space:nowrap}
 .nb::after{content:" →"}
-footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
-/* entrée des pages */
-.tete,.cle{animation:monte .8s var(--ressort) both}
-.cle{animation-delay:.08s}
-@supports (animation-timeline:view()){.bloc:not(.cle){animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
-@keyframes monte{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--doux)}
+.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+footer{margin-top:20px;padding:0 4px;font-size:14px;color:var(--gris-clair)}
+/* entrées : position en ressort, opacité en douceur */
+.tete,.cle{animation:monte-o .4s var(--doux) both,monte-t .6s var(--ressort) both}
+.cle{animation-delay:.06s}
+@keyframes monte-o{from{opacity:0}to{opacity:1}}
+@keyframes monte-t{from{transform:translate3d(0,14px,0)}to{transform:none}}
+@keyframes monte{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:var(--doux)}
 :focus-visible{outline:2px solid var(--noir);outline-offset:3px;border-radius:10px}
-@media (max-width:480px){.cle{margin:8px -8px 24px;padding:20px 14px}.liste{padding:4px}.carte{padding:16px 8px}}
+@media (max-width:480px){.cle{margin:4px -8px 22px;padding:20px 14px}.liste{padding:4px}.carte{padding:16px 8px}}
 @media (min-width:900px){body{font-size:18px;padding-top:48px}.cle{margin-left:-24px;margin-right:-24px;padding:32px 28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head>
-<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>Casio (angle G-Shock)</h1><p class="meta">14 sources · chaque fait a sa source · les 3 faits d’abord</p></header><section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
+<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>Casio (angle G-Shock)</h1><p class="meta">14 sources · chaque fait a sa source · les 3 faits d’abord, le reste se déplie</p></header><section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>Les 3 faits les plus surprenants</h2>
 <ol>
 <li>Le prix FR de la DW-5600E reste à 99,90 € en 2019, 2020 et 2025, alors que les prix à la consommation ont monté d'environ 17 % entre 2019 et 2025 (calcul). — <a href="https://web.archive.org/web/20190325221933/https://www.casio-europe.com/fr/produits/montres/g-shock/dw-5600e-1ver/" target="_blank" rel="noopener">archive.org 2019</a>, <a href="https://web.archive.org/web/20250413082521/https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/" target="_blank" rel="noopener">archive.org 2025</a>, <a href="https://www.insee.fr/fr/statistiques/4268033" target="_blank" rel="noopener">INSEE</a></li>
 <li>Casio annonce 20 bar sur la DW-5600UE à 99,90 € comme sur la MR-G à 3 500 € : l'écart de prix (environ 35 fois) vient du titane, du saphir, de la fabrication au Japon, pas de l'étanchéité. — <a href="https://web.archive.org/web/20250413082521/https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/" target="_blank" rel="noopener">DW-5600UE</a>, <a href="https://web.archive.org/web/20250413110816/https://www.casio.com/fr/watches/gshock/product.MRG-B5000D-1/" target="_blank" rel="noopener">MRG-B5000D-1</a></li>
@@ -85,7 +98,7 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li>Pays d'assemblage de la DW-5600 (photo du fond de boîtier) et prix ~2015.</li>
 <li>Détail horlogerie de l'exercice clos 03/2026 (rapport annuel FY2026) et audits fournisseurs.</li>
 </ul>
-</section><section class="bloc"><h2>1. Identité et propriété</h2>
+</section><details class="bloc"><summary><h2>1. Identité et propriété</h2></summary><div class="corps">
 <ul>
 <li>Casio Computer Co., Ltd. est cotée à Tokyo, code 6952. Président et CEO : Shin Takano. (<a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/2026/20260731e.pdf" target="_blank" rel="noopener">communiqué Casio du 31/07/2026</a>, consulté le 08/12/2026)</li>
 <li>Exercice clos le 31/03/2025 : CA consolidé 261 757 M¥ (268 828 M¥ l'année d'avant). Segment Timepieces : 166 127 M¥, soit 63,5 % du CA (calcul sur les chiffres du rapport). (<a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/library/annual/2025/fd-2025-en.pdf" target="_blank" rel="noopener">Financial Data 2025, rapport annuel Casio</a>, consulté le 08/12/2026)</li>
@@ -93,8 +106,8 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li>Le même communiqué attribue la bonne marche de l'horlogerie à G-SHOCK et CASIO WATCH, « les deux marques phares ». (<a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/2026/20260731e.pdf" target="_blank" rel="noopener">communiqué</a>, 31/07/2026)</li>
 <li>Inventeur : Kikuo Ibe a proposé en 1981 « une montre solide qui survive à une chute ». La DW-5000C-1A, première G-Shock, sort en 1983. (<a href="https://www.nippon.com/en/articles/-/16086" target="_blank" rel="noopener">Nippon.com</a>, consulté le 08/12/2026)</li>
 </ul>
-</section>
-<section class="bloc"><h2>2. La pièce iconique</h2>
+</div></details>
+<details class="bloc"><summary><h2>2. La pièce iconique</h2></summary><div class="corps">
 <ul>
 <li>Modèle retenu : G-Shock <strong>DW-5600UE-1</strong> (référence FR DW-5600UE-1ER), héritière de la DW-5600E-1V.</li>
 <li>Prix actuel FR : 99,90 € sur la fiche casio.com/fr (prix relevé le 13/04/2025 sur archive.org, à revérifier : le site bloque la lecture directe, 403). (<a href="https://web.archive.org/web/20250413082521/https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/" target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
@@ -105,8 +118,8 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li>Lieu de fabrication de la DW-5600 : rien trouvé de fiable. Casio ne l'indique pas sur la fiche FR. Un résultat de recherche d'un détaillant évoque « Made in China », mais je n'ai pas pu ouvrir la page : non retenu.</li>
 <li>Le prix du jour (12/2026) n'est pas relevé à l'écran.</li>
 </ul>
-</section>
-<section class="bloc"><h2>3. Ce qu'il y a dedans</h2>
+</div></details>
+<details class="bloc"><summary><h2>3. Ce qu'il y a dedans</h2></summary><div class="corps">
 <p>Fiche officielle FR de la DW-5600UE-1 (capture du 13/04/2025) :</p>
 <ul>
 <li>Boîtier et bracelet en résine, verre minéral, 48,9 × 42,8 × 13,4 mm, 52 g. (<a href="https://web.archive.org/web/20250413082521/https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/" target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
@@ -116,8 +129,8 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li>Comparaison, <strong>MRG-B5000D-1</strong> (MR-G) : titane, verre saphir antireflet, 20 bar, solaire, « Fabriquée au Japon ». Prix FR 3 500 €. (<a href="https://web.archive.org/web/20250413110816/https://www.casio.com/fr/watches/gshock/product.MRG-B5000D-1/" target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
 <li>Autre MR-G relevée, <strong>MRG-B2100B-1A</strong> : titane/Cobarion, saphir, 20 bar, « Fabriquée au Japon », 5 000 €. (<a href="https://web.archive.org/web/20250413110222/https://www.casio.com/fr/watches/gshock/product.MRG-B2100B-1A/" target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
 </ul>
-</section>
-<section class="bloc"><h2>4. Le vrai coût</h2>
+</div></details>
+<details class="bloc"><summary><h2>4. Le vrai coût</h2></summary><div class="corps">
 <ul>
 <li>Coût de fabrication de la DW-5600 : rien trouvé de fiable (pas d'estimation sourcée). Cherché : fiches Casio, presse horlogère.</li>
 <li>Écart de prix de vente : 3 500 € contre 99,90 €, soit environ 35 fois (calcul sur les deux prix ci-dessus). Casio annonce la même étanchéité (20 bar) sur les deux.</li>
@@ -125,16 +138,16 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li>Les MR-G sont montées sur une « Premium Production Line » avec des artisans certifiés, d'après Casio (source de la marque). (<a href="https://web.archive.org/web/20250920125157/https://gshock.casio.com/intl/products/mr-g/about/watchmaking/" target="_blank" rel="noopener">Casio, même page</a>, 20/09/2025)</li>
 <li>En 2018, le directeur de Yamagata Casio la décrivait comme « la seule base de production au Japon », avec trois bases en Chine et une en Thaïlande. Chiffre de 2018, à revérifier. (<a href="https://web.archive.org/web/20181005132856/https://www.business-standard.com/article/news-ani/casio-completes-new-facility-to-produce-g-shock-watches-118100500609_1.html" target="_blank" rel="noopener">Business Standard, capture du 05/10/2018</a>, 05/10/2018)</li>
 </ul>
-</section>
-<section class="bloc"><h2>5. Éthique et litiges</h2>
+</div></details>
+<details class="bloc"><summary><h2>5. Éthique et litiges</h2></summary><div class="corps">
 <ul>
 <li>Rançongiciel : accès non autorisé aux serveurs de Casio le 05/10/2024. Casio compte environ 8 478 personnes touchées (6 456 employés, 1 931 partenaires, 91 clients ; total = ma somme). Pas de numéros de carte bancaire touchés, d'après Casio. (<a href="https://world.casio.com/news/2025/0107-incident/" target="_blank" rel="noopener">Casio</a>, 07/01/2025)</li>
 <li>Impact financier de l'attaque : voir le rapport annuel. Quartr cite 13 Md¥ de ventes perdues, je ne l'ai pas ouvert : non retenu.</li>
 <li>Conditions de travail, audits fournisseurs, Good On You, Open Supply Hub : rien trouvé de fiable. Cherché : recherche web sur audits et droits humains, aucun résultat exploitable. Non vérifié sur Good On You, Remake, Clear Fashion.</li>
 </ul>
-</section>
+</div></details>
 
-<section class="bloc sources" id="sources"><h2>Sources</h2>
+<details class="bloc sources"><summary><h2>Sources</h2></summary><div class="corps">
 <ul>
 <li><a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/2026/20260731e.pdf" target="_blank" rel="noopener">world.casio.com</a></li>
 <li><a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/library/annual/2025/fd-2025-en.pdf" target="_blank" rel="noopener">world.casio.com</a></li>
@@ -151,4 +164,4 @@ footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
 <li><a href="https://world.casio.com/news/2025/0107-incident/" target="_blank" rel="noopener">world.casio.com</a></li>
 <li><a href="https://www.insee.fr/fr/statistiques/4268033" target="_blank" rel="noopener">www.insee.fr</a></li>
 </ul>
-</section></main><script>(()=>{const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("pause",!x.isIntersecting)));document.querySelectorAll(".aura").forEach(a=>io.observe(a))})()</script></body></html>
+</div></details></main><script>(()=>{const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("pause",!x.isIntersecting)));document.querySelectorAll(".aura").forEach(a=>io.observe(a))})()</script></body></html>
