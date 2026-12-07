@@ -1,0 +1,164 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<title>New Balance · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur. L'important se reconnaît par le verre, le dégradé et l'aura grise qui bouge. */
+:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#8a8a8a;--trait:rgba(10,10,10,.09);--blanc:#fff;
+--ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121 24.4%,1.137 26.3%,1.131 28.6%,1.103 31.5%,1.014 38.2%,.981 42.4%,.966 46.5%,.968 52.2%,1.002 66.2%,1.004 75%,1);
+--doux:cubic-bezier(.2,.8,.2,1)}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+html,body{overflow-x:clip}
+body{background:var(--blanc);color:var(--noir);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+-webkit-font-smoothing:antialiased;padding:max(20px,env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,10,10,.28);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s var(--doux)}
+a:hover{text-decoration-color:var(--noir)}
+.retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--gris);text-decoration:none}
+.retour::before{content:"←"}
+.tete{padding:28px 2px 22px}
+.sur{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-clair)}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-top:6px}
+.intro,.meta{color:var(--gris);margin-top:12px;max-width:34em}
+.meta{font-size:15px}
+h2{font-size:20px;letter-spacing:-.01em;line-height:1.25;margin-bottom:12px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:16px}
+p+p{margin-top:10px}
+ul,ol{padding-left:20px}
+li{margin:0 0 10px}
+li::marker{color:var(--gris-clair)}
+li a,p a{font-size:.88em;color:var(--gris)}
+.liste .carte{color:var(--noir);font-size:inherit}
+code{font:14px ui-monospace,Menlo,monospace;background:rgba(10,10,10,.05);padding:1px 5px;border-radius:6px}
+/* blocs : sans cadre, séparés par un fin trait */
+.bloc{padding:26px 2px;border-top:1px solid var(--trait);position:relative}
+.sources li{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
+.sources li a{font-size:13px}
+/* élément clé : verre dépoli simulé (sans backdrop-filter) + aura grise qui bouge derrière */
+.cle{position:relative;isolation:isolate;border:1px solid rgba(10,10,10,.08);border-radius:24px;padding:24px 20px;margin:8px -6px 26px;
+background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -24px rgba(0,0,0,.28)}
+.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;border-radius:40%;
+background:radial-gradient(42% 46% at 30% 35%,rgba(10,10,10,.16),transparent 70%),radial-gradient(38% 40% at 72% 62%,rgba(10,10,10,.11),transparent 72%),radial-gradient(30% 34% at 55% 20%,rgba(120,120,120,.12),transparent 70%);
+animation:aura 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes aura{0%{transform:translate3d(-4%,-2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,3%,0) rotate(8deg) scale(1.06)}100%{transform:translate3d(-2%,4%,0) rotate(-6deg) scale(.97)}}
+.cle h2{font-size:22px}
+.cle ol>li{font-size:17px;margin-bottom:14px}
+/* index : la liste */
+.liste{padding:8px}
+.liste ol{list-style:none;padding:0}
+.liste li{margin:0;animation:monte .7s var(--ressort) both;animation-delay:calc(var(--i)*45ms)}
+.carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:18px;text-decoration:none;
+transition:transform .5s var(--ressort),background-color .25s var(--doux)}
+.liste li+li .carte{border-top:1px solid var(--trait);border-radius:0 0 18px 18px}
+.carte:hover{background:rgba(10,10,10,.035)}
+.carte:active{transform:scale(.975);transition-duration:.12s}
+.nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.nb{font-size:13px;color:var(--gris-clair);align-self:center;white-space:nowrap}
+.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+.fait a{text-decoration:none;pointer-events:none}
+.carte::after{content:"→";position:absolute;opacity:0}
+footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
+/* entrée des pages */
+.tete,.bloc{animation:monte .8s var(--ressort) both}
+.bloc{animation-delay:.08s}
+@keyframes monte{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--doux)}
+:focus-visible{outline:2px solid var(--noir);outline-offset:3px;border-radius:10px}
+@media (min-width:900px){body{font-size:18px;padding-top:48px}.cle{margin-left:-24px;margin-right:-24px;padding:32px 28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style></head>
+<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>New Balance</h1><p class="meta">16 sources · chaque fait a sa source · <a href="#faits">Les 3 faits</a></p></header><p>Limites de ce dossier : newbalance.fr, newbalance.com et footpatrol bloquent (403) et archive.org était « Temporarily Offline » le 08/12/2026. Les prix officiels FR et les prix de 2015 et 2020 n'ont donc pas pu être relevés à la source. Firecrawl a aussi atteint sa limite quotidienne.</p>
+<section class="bloc"><h2>1. Identité et propriété</h2>
+<ul>
+<li>Entreprise basée à Boston (Massachusetts), décrite comme « athletic company » (<a href="https://www.endurancesportswire.com/new-balance-sales-reach-record-7-8-billion-in-2024-ceo-joe-preston-says" target="_blank" rel="noopener">Endurance Sportswire</a>, 14/01/2025).</li>
+<li>Propriétaire : Jim Davis, qui a repris New Balance en 1972, alors que l'entreprise avait 6 employés (<a href="https://en.wikipedia.org/wiki/Jim_Davis_%28businessman%29" target="_blank" rel="noopener">Wikipedia</a>, consulté le 08/12/2026, qui cite Forbes). Il est « owner and chairman » selon la même page.</li>
+<li>La famille Davis détiendrait environ 95 % de l'entreprise, d'après Forbes cité par l'IBTimes (<a href="https://www.ibtimes.com/jim-davis-net-worth-new-balance-owner-only-had-6-employees-1972-3119723" target="_blank" rel="noopener">IBTimes</a>, 12/01/2021). Je n'ai pas ouvert la fiche Forbes elle-même.</li>
+<li>Chiffre d'affaires : 7,8 milliards de dollars de ventes mondiales en 2024, en hausse de 20 %, d'après le PDG Joe Preston (<a href="https://www.endurancesportswire.com/new-balance-sales-reach-record-7-8-billion-in-2024-ceo-joe-preston-says" target="_blank" rel="noopener">Endurance Sportswire</a>, 14/01/2025). Chiffre communiqué par l'entreprise, pas un compte déposé : je n'ai trouvé aucun rapport annuel public.</li>
+<li>Statut « privé » : cohérent avec ces sources (aucun rapport financier trouvé), mais aucune des pages ouvertes ne l'écrit noir sur blanc. À confirmer.</li>
+<li>Chiffre 2025 : non vérifié (un site évoque ~9,2 Md$, source non primaire, non retenue).</li>
+</ul>
+</section>
+<section class="bloc"><h2>2. La pièce iconique : 990v6 Made in USA</h2>
+<ul>
+<li>Prix actuel FR : 250 € au lancement du 10/04/2025, d'après un site de sneakers FR qui dit que le prix « reste le même à 250 € » sur NewBalance.fr (<a href="https://www.lesitedelasneaker.com/release/new-balance-990v6-made-in-usa-white/" target="_blank" rel="noopener">Le Site de la Sneaker</a>, consulté le 08/12/2026). La même page affiche aussi « 200 € avec -7 % » sans l'expliquer.</li>
+<li>Un comparateur indique un « prix original » de 250,00 € (<a href="https://www.runnea.fr/sneakers/new-balance/990v6/1019555/prix/toutes/" target="_blank" rel="noopener">Runnea</a>, page mise à jour le 03/12/2026). Prix NewBalance.fr non relevé directement (403) : à revérifier à l'écran.</li>
+<li>Prix aux États-Unis : 200 $ de prix public (<a href="https://www.runrepeat.com/new-balance-990-v6" target="_blank" rel="noopener">RunRepeat</a>, consulté le 08/12/2026).</li>
+<li>Il y a ~5 ans (990v5, version Made in USA) : 175 $, mais la page ne donne ni l'année ni la monnaie explicitement (<a href="https://www.highsnobiety.com/p/new-balance-990v5-release-date-price-info/" target="_blank" rel="noopener">Highsnobiety</a>, page non datée, « 7 years ago »). Prix en euros : rien trouvé de fiable (archive.org hors service, newbalance.fr bloqué).</li>
+<li>Il y a ~10 ans (990v3/v4, ~2015) : rien trouvé de fiable. Cherché : Highsnobiety, Sole Retriever (403), newbalance.com (403), archive.org (hors service).</li>
+<li>Inflation INSEE 2015-2025 : l'IPC est disponible sur insee.fr mais je n'ai pas pu lire les valeurs sur la page de série (<a href="https://www.insee.fr/fr/statistiques/serie/001764363" target="_blank" rel="noopener">INSEE</a>, consulté le 08/12/2026). Non chiffré ici.</li>
+<li>Fabrication aujourd'hui : États-Unis, d'après RunRepeat (<a href="https://www.runrepeat.com/new-balance-990-v6" target="_blank" rel="noopener">RunRepeat</a>, consulté le 08/12/2026) et la page de sortie FR (<a href="https://www.lesitedelasneaker.com/release/new-balance-990v6-made-in-usa-white/" target="_blank" rel="noopener">Le Site de la Sneaker</a>, consulté le 08/12/2026), avec la mention « domestic value » de 70 % ou plus (voir bloc 5). Fabrication « hier » : rien trouvé de fiable.</li>
+<li>Comparaison avec une pièce fabriquée en Asie : la 1906R. Une fiche d'un détaillant indique « Made in Vietnam » pour un coloris (<a href="https://www.levelshoes.com/new-balance-1906r-sneakers-blue-fabric-low-tops-dbr8vl.html" target="_blank" rel="noopener">Level Shoes</a>, consulté le 08/12/2026, un seul coloris).</li>
+<li>Prix FR de la 1906R : prix officiel newbalance.fr non relevé. Sur une place de marché, 155,80 € (vendeur Sports Lab FR) et 189,00 € (vendeur Stateside) (<a href="https://www.decathlon.fr/vc/new-balance-1906" target="_blank" rel="noopener">Decathlon</a>, consulté le 08/12/2026). Ce sont des prix de revendeurs tiers, pas le prix de la marque. 2002R : rien trouvé de fiable.</li>
+</ul>
+</section>
+<section class="bloc"><h2>3. Ce qu'il y a dedans</h2>
+<ul>
+<li>Teardown Rose Anvil : rien trouvé de fiable (recherche web du 08/12/2026, aucune page Rose Anvil sur la 990v6 trouvée). RunRepeat a un test labo mais sans texte de démontage.</li>
+<li>Selon RunRepeat (990v6) : 366 g en taille US 9, semelle extérieure en caoutchouc Ndurance, deux types de caoutchouc, épaisseur 4,4 mm, dureté 89,0 HC ; daim confirmé réel au chalumeau ; mesh de l'avant-pied noté 2/5 (percé après 12 s de ponçage) ; mousse FuelCell et rebord de talon ENCAP (<a href="https://www.runrepeat.com/new-balance-990-v6" target="_blank" rel="noopener">RunRepeat</a>, consulté le 08/12/2026).</li>
+</ul>
+</section>
+<section class="bloc"><h2>4. Le vrai coût</h2>
+<ul>
+<li>Coût de revient / coût matière : rien trouvé de fiable. Aucune source ouverte ne chiffre le coût de fabrication d'une 990v6. Cherché : RunRepeat, presse (CNBC), recherche web.</li>
+<li>Marge, d'après les prix seuls : non calculable sans coût. Pas d'estimation proposée.</li>
+<li>Contexte : le CEO dit que fabriquer aux États-Unis « différencie » la marque (<a href="https://www.cnbc.com/2022/03/28/new-balance-bulks-up-manufacturing-presence-in-us-amid-supply-chain-backlogs.html" target="_blank" rel="noopener">CNBC</a>, 28/03/2022).</li>
+</ul>
+</section>
+<section class="bloc"><h2>5. Éthique et litiges</h2>
+<h3>Usines</h3>
+<ul>
+<li>États-Unis : cinq sites de fabrication dans le Maine et le Massachusetts, environ 1 000 salariés ; le site de Methuen a démarré en janvier 2022 et doit ajouter environ 750 000 paires par an (<a href="https://www.cnbc.com/2022/03/28/new-balance-bulks-up-manufacturing-presence-in-us-amid-supply-chain-backlogs.html" target="_blank" rel="noopener">CNBC</a>, 28/03/2022).</li>
+<li>Le reste de la production dépend d'usines à l'étranger ; la gamme « New Balance Made » (au moins 70 % de fabrication locale) ne pèse qu'une part limitée des ventes américaines (<a href="https://www.cnbc.com/2022/03/28/new-balance-bulks-up-manufacturing-presence-in-us-amid-supply-chain-backlogs.html" target="_blank" rel="noopener">CNBC</a>, 28/03/2022). Part exacte Asie : rien trouvé de fiable.</li>
+<li>Royaume-Uni (Flimby, Cumbria) et Japon cités ; l'article annonce 70 à 75 % de fabrication locale pour une paire US sans citer de source, et deux usines US (Massachusetts, Maine), ce qui diffère de CNBC (<a href="https://soleretriever.com/news/articles/new-balance-sneaker-factories-us-uk-japan-2023" target="_blank" rel="noopener">Sole Retriever</a>, 09/05/2023). À prendre avec prudence.</li>
+<li>Liste complète des usines (Open Supply Hub / liste fournisseurs tier one du site NB) : non consultée, site de la marque bloqué (403).</li>
+</ul>
+<h3>« Made in USA » à 70 % contre la règle FTC</h3>
+<ul>
+<li>Règle FTC : une allégation « Made in USA » sans réserve exige un produit « all or virtually all » fabriqué aux États-Unis ; une allégation qualifiée (exemple : « 60 % U.S. content ») est possible pour les produits avec une part significative de contenu américain ; règle d'étiquetage finalisée en août 2021 (<a href="https://web.archive.org/web/20261119003357/<a href="https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard"" target="_blank" rel="noopener">www.ftc.gov</a> target="_blank" rel="noopener">FTC</a>, consulté le 08/12/2026).</li>
+<li>Position de New Balance : étiquette quand la « domestic value » est d'au moins 70 % ; la mention est sous le bouton « ajouter au panier », selon l'ONG Truth in Advertising, qui juge le message peu clair et ne précise pas ce que couvrent les 30 % restants (<a href="https://www.truthinadvertising.org/new-balances-made-in-usa-claims/" target="_blank" rel="noopener">TINA</a>, 22/05/2020). C'est l'accusation d'une ONG, pas un jugement.</li>
+<li>Antécédent : TINA rappelle une action administrative de la FTC contre New Balance en 1996, close sans amende (<a href="https://www.truthinadvertising.org/new-balances-made-in-usa-claims/" target="_blank" rel="noopener">TINA</a>, 22/05/2020).</li>
+<li>Recours collectif *Dashnaw v. New Balance Athletics* (2018, tribunal fédéral du sud de la Californie) : règlement proposé de 750 000 $, jusqu'à 10 $ par plaignant, approbation préliminaire le 25/01/2019 (<a href="https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/avoid-a-misstep-with-qualified-made-in-usa-claims-class-action-against-new-balance-leads-to-proposed-750000-settlement.md" target="_blank" rel="noopener">Kelley Drye</a>, consulté le 08/12/2026).</li>
+<li>Nouveau recours collectif déposé au Massachusetts : New Balance a demandé son rejet, au motif que le règlement précédent couvre déjà ces faits ; accord précédent signé sans reconnaissance de responsabilité (<a href="https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/did-the-other-shoe-drop-another-class-action-against-new-balance-for-its-made-in-usa-claims.md" target="_blank" rel="noopener">Kelley Drye</a>, 15/03/2022). Issue : non trouvée.</li>
+<li>Plainte de TINA auprès de la FTC (20/09/2021) : le PDF était trop gros pour être ouvert ; non citée comme fait. Issue d'une éventuelle enquête FTC : rien trouvé de fiable.</li>
+</ul>
+<h3>Conditions de travail</h3>
+<ul>
+<li>Rien de vérifié à ouvrir ici. Pistes non ouvertes : Business &amp; Human Rights Resource Centre (cas Hongyuan Shoe, dont NB nie être client), Fair Labor Association (rapport de réaccréditation), Good On You (erreur 500 le 08/12/2026).</li>
+</ul>
+</section>
+<section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
+<ol>
+<li>La règle FTC n'interdit pas l'étiquette à 70 % : un contenu américain partiel peut être affiché si la part est dite clairement (« 60 % U.S. content » en exemple) ; le litige porte sur la clarté de la mention « 70 % domestic value », pas sur le chiffre lui-même — <a href="https://web.archive.org/web/20261119003357/<a href="https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard"" target="_blank" rel="noopener">www.ftc.gov</a> target="_blank" rel="noopener">FTC</a> et <a href="https://www.truthinadvertising.org/new-balances-made-in-usa-claims/" target="_blank" rel="noopener">TINA</a></li>
+<li>L'accord de 750 000 $ dans le recours collectif de 2018 plafonnait l'indemnité à 10 $ par plaignant, sans reconnaissance de responsabilité, pour un recours qui visait environ 1 million de membres — <a href="https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/avoid-a-misstep-with-qualified-made-in-usa-claims-class-action-against-new-balance-leads-to-proposed-750000-settlement.md" target="_blank" rel="noopener">Kelley Drye</a></li>
+<li>Environ 1 000 salariés dans les usines américaines (2022) pour une marque à 7,8 Md$ de ventes (2024), et la gamme Made in USA ne pèse qu'une part limitée des ventes américaines — <a href="https://www.cnbc.com/2022/03/28/new-balance-bulks-up-manufacturing-presence-in-us-amid-supply-chain-backlogs.html" target="_blank" rel="noopener">CNBC</a> et <a href="https://www.endurancesportswire.com/new-balance-sales-reach-record-7-8-billion-in-2024-ceo-joe-preston-says" target="_blank" rel="noopener">Endurance Sportswire</a>. Deux années différentes, donc non comparable en ratio.</li>
+</ol>
+<p><strong>Verdict (avis de Claude, à relire)</strong> : la 990v6 à 250 € vaut son prix seulement si tu valorises la fabrication américaine partielle (au moins 70 % de valeur) et l'étiquette, car la matière testée par RunRepeat est correcte (daim réel, semelle Ndurance) mais le mesh avant est faible ; preuves minces, faute de prix officiel FR, de prix historiques et de coût de revient.</p>
+<p><strong>Ce qui manque pour aller plus loin</strong></p>
+<ul>
+<li>Prix du jour sur newbalance.fr (990v6, 1906R, 2002R) et prix FR d'archive.org de ~2015 (990v3/v4) et ~2020 (990v5), à relever dès qu'archive.org revient.</li>
+<li>Liste des usines (Open Supply Hub / tier one) pour chiffrer la part Asie, et indices IPC INSEE 2015/2020/2025.</li>
+<li>Un démontage de la 990v6 (Rose Anvil introuvable) et les dossiers éthiques (BHRRC, FLA, Good On You).</li>
+</ul>
+</section>
+<section class="bloc sources" id="sources"><h2>Sources</h2>
+<ul>
+<li><a href="https://www.endurancesportswire.com/new-balance-sales-reach-record-7-8-billion-in-2024-ceo-joe-preston-says" target="_blank" rel="noopener">www.endurancesportswire.com</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jim_Davis_%28businessman%29" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+<li><a href="https://www.ibtimes.com/jim-davis-net-worth-new-balance-owner-only-had-6-employees-1972-3119723" target="_blank" rel="noopener">www.ibtimes.com</a></li>
+<li><a href="https://www.lesitedelasneaker.com/release/new-balance-990v6-made-in-usa-white/" target="_blank" rel="noopener">www.lesitedelasneaker.com</a></li>
+<li><a href="https://www.runnea.fr/sneakers/new-balance/990v6/1019555/prix/toutes/" target="_blank" rel="noopener">www.runnea.fr</a></li>
+<li><a href="https://www.runrepeat.com/new-balance-990-v6" target="_blank" rel="noopener">www.runrepeat.com</a></li>
+<li><a href="https://www.highsnobiety.com/p/new-balance-990v5-release-date-price-info/" target="_blank" rel="noopener">www.highsnobiety.com</a></li>
+<li><a href="https://www.insee.fr/fr/statistiques/serie/001764363" target="_blank" rel="noopener">www.insee.fr</a></li>
+<li><a href="https://www.levelshoes.com/new-balance-1906r-sneakers-blue-fabric-low-tops-dbr8vl.html" target="_blank" rel="noopener">www.levelshoes.com</a></li>
+<li><a href="https://www.decathlon.fr/vc/new-balance-1906" target="_blank" rel="noopener">www.decathlon.fr</a></li>
+<li><a href="https://www.cnbc.com/2022/03/28/new-balance-bulks-up-manufacturing-presence-in-us-amid-supply-chain-backlogs.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+<li><a href="https://soleretriever.com/news/articles/new-balance-sneaker-factories-us-uk-japan-2023" target="_blank" rel="noopener">soleretriever.com</a></li>
+<li><a href="https://web.archive.org/web/20261119003357/https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://www.truthinadvertising.org/new-balances-made-in-usa-claims/" target="_blank" rel="noopener">www.truthinadvertising.org</a></li>
+<li><a href="https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/avoid-a-misstep-with-qualified-made-in-usa-claims-class-action-against-new-balance-leads-to-proposed-750000-settlement.md" target="_blank" rel="noopener">www.kelleydrye.com</a></li>
+<li><a href="https://www.kelleydrye.com/viewpoints/blogs/ad-law-access/did-the-other-shoe-drop-another-class-action-against-new-balance-for-its-made-in-usa-claims.md" target="_blank" rel="noopener">www.kelleydrye.com</a></li>
+</ul>
+</section></main></body></html>

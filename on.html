@@ -1,0 +1,157 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<title>On (On Holding AG) · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur. L'important se reconnaît par le verre, le dégradé et l'aura grise qui bouge. */
+:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#8a8a8a;--trait:rgba(10,10,10,.09);--blanc:#fff;
+--ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121 24.4%,1.137 26.3%,1.131 28.6%,1.103 31.5%,1.014 38.2%,.981 42.4%,.966 46.5%,.968 52.2%,1.002 66.2%,1.004 75%,1);
+--doux:cubic-bezier(.2,.8,.2,1)}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+html,body{overflow-x:clip}
+body{background:var(--blanc);color:var(--noir);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+-webkit-font-smoothing:antialiased;padding:max(20px,env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,10,10,.28);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s var(--doux)}
+a:hover{text-decoration-color:var(--noir)}
+.retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--gris);text-decoration:none}
+.retour::before{content:"←"}
+.tete{padding:28px 2px 22px}
+.sur{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-clair)}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-top:6px}
+.intro,.meta{color:var(--gris);margin-top:12px;max-width:34em}
+.meta{font-size:15px}
+h2{font-size:20px;letter-spacing:-.01em;line-height:1.25;margin-bottom:12px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:16px}
+p+p{margin-top:10px}
+ul,ol{padding-left:20px}
+li{margin:0 0 10px}
+li::marker{color:var(--gris-clair)}
+li a,p a{font-size:.88em;color:var(--gris)}
+.liste .carte{color:var(--noir);font-size:inherit}
+code{font:14px ui-monospace,Menlo,monospace;background:rgba(10,10,10,.05);padding:1px 5px;border-radius:6px}
+/* blocs : sans cadre, séparés par un fin trait */
+.bloc{padding:26px 2px;border-top:1px solid var(--trait);position:relative}
+.sources li{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
+.sources li a{font-size:13px}
+/* élément clé : verre dépoli simulé (sans backdrop-filter) + aura grise qui bouge derrière */
+.cle{position:relative;isolation:isolate;border:1px solid rgba(10,10,10,.08);border-radius:24px;padding:24px 20px;margin:8px -6px 26px;
+background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -24px rgba(0,0,0,.28)}
+.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;border-radius:40%;
+background:radial-gradient(42% 46% at 30% 35%,rgba(10,10,10,.16),transparent 70%),radial-gradient(38% 40% at 72% 62%,rgba(10,10,10,.11),transparent 72%),radial-gradient(30% 34% at 55% 20%,rgba(120,120,120,.12),transparent 70%);
+animation:aura 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes aura{0%{transform:translate3d(-4%,-2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,3%,0) rotate(8deg) scale(1.06)}100%{transform:translate3d(-2%,4%,0) rotate(-6deg) scale(.97)}}
+.cle h2{font-size:22px}
+.cle ol>li{font-size:17px;margin-bottom:14px}
+/* index : la liste */
+.liste{padding:8px}
+.liste ol{list-style:none;padding:0}
+.liste li{margin:0;animation:monte .7s var(--ressort) both;animation-delay:calc(var(--i)*45ms)}
+.carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:18px;text-decoration:none;
+transition:transform .5s var(--ressort),background-color .25s var(--doux)}
+.liste li+li .carte{border-top:1px solid var(--trait);border-radius:0 0 18px 18px}
+.carte:hover{background:rgba(10,10,10,.035)}
+.carte:active{transform:scale(.975);transition-duration:.12s}
+.nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.nb{font-size:13px;color:var(--gris-clair);align-self:center;white-space:nowrap}
+.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+.fait a{text-decoration:none;pointer-events:none}
+.carte::after{content:"→";position:absolute;opacity:0}
+footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
+/* entrée des pages */
+.tete,.bloc{animation:monte .8s var(--ressort) both}
+.bloc{animation-delay:.08s}
+@keyframes monte{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--doux)}
+:focus-visible{outline:2px solid var(--noir);outline-offset:3px;border-radius:10px}
+@media (min-width:900px){body{font-size:18px;padding-top:48px}.cle{margin-left:-24px;margin-right:-24px;padding:32px 28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style></head>
+<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>On (On Holding AG)</h1><p class="meta">13 sources · chaque fait a sa source · <a href="#faits">Les 3 faits</a></p></header><section class="bloc"><h2>1. Identité et propriété</h2>
+<ul>
+<li>Nom légal On Holding AG, nom commercial « On ». Fondée sous le nom On AG en 2010. On Holding AG est constituée en Suisse en 2012 comme société holding. Siège à Zurich. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">Rapport annuel 20-F 2025, sec.gov</a>, déposé le 03/03/2026, consulté le 08/12/2026)</li>
+<li>Cofondateurs cités au 20-F : David Allemann et Caspar Coppetti (co-présidents exécutifs), Olivier Bernhard (administrateur exécutif, ancien athlète). Directeur général et financier : Martin Hoffmann. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Cotée au NYSE depuis 2021, symbole ONON. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Introduction en bourse à 24 $ l'action (au-dessus de la fourchette visée de 20 à 22 $). Valeur d'environ 11,35 milliards de dollars après la première séance, le 15/09/2021. (<a href="https://ca.news.yahoo.com/federer-backed-shoemaker-valued-over-173452314.html" target="_blank" rel="noopener">Reuters via Yahoo</a>, 15/09/2021)</li>
+<li>Deux classes d'actions : les actions B (droits de vote) donnent 10 fois plus de poids de vote, par action, sur la base du capital investi, que les actions A. Le contrôle reste chez l'équipe fondatrice élargie. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Roger Federer : le 20-F le nomme « co-entrepreneur » de On. On ne possède pas la marque « THE ROGER » : elle est utilisée sous licence de Tenro AG, qui détient les droits sur le nom et l'image de Federer. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Part de Federer : Rien trouvé de fiable. Il investit en 2019, montant non publié (<a href="https://ca.news.yahoo.com/federer-backed-shoemaker-valued-over-173452314.html" target="_blank" rel="noopener">Reuters via Yahoo</a>, 15/09/2021). Son nom ne figure pas dans le tableau des actionnaires du 20-F (cherché : 20-F 2025, sec.gov, Reuters). Des médias avancent « environ 3 % », je n'ai pas ouvert de source primaire : sorti du dossier.</li>
+<li>Chiffre d'affaires 2025 : 3 014,0 millions de CHF (+30,0 % sur 2024 : 2 318,3). Marge brute : 1 893,6 millions de CHF, soit 62,8 % (60,6 % en 2024). Résultat net : 203,7 millions de CHF (6,8 % du CA). (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Répartition du CA 2025 : chaussures 2 804,4 M CHF ; vêtements 169,9 ; accessoires 39,6. Ventes en direct 1 260,5 M CHF, grossistes 1 753,4. Amériques 1 740,1 ; Europe-Moyen-Orient-Afrique 762,7 ; Asie-Pacifique 511,1. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+</ul>
+</section>
+<section class="bloc"><h2>2. La pièce iconique</h2>
+<p>Choix : la Cloud (dernière version : Cloud 6). Le 20-F la range parmi les « franchises iconiques ». (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</p>
+<ul>
+<li>Prix actuel FR : 160,00 € TTC pour la Cloud 6 homme (coloris Black/White), relevé en direct sur la fiche officielle, devise EUR, le 08/12/2026. Certains coloris sont soldés. (<a href="https://www.on.com/fr-fr/products/cloud-6-m-3mf1007/mens/black-white-shoes-3MF10070299" target="_blank" rel="noopener">on.com/fr-fr</a>, 08/12/2026)</li>
+<li>Variante Cloud 6 Waterproof : 180 € d'après le listing de recherche, non rouvert par moi : à revérifier à l'écran.</li>
+<li>Prix de la génération précédente : la Cloud 5 était à 140 $ aux États-Unis, la Cloud 6 à 160 $. RunRepeat parle d'une « hausse de prix significative » pour des changements minimes. (<a href="https://runrepeat.com/on-cloud-6" target="_blank" rel="noopener">RunRepeat, test Cloud 6</a>, publié 09/09/2025, mis à jour 01/12/2026)</li>
+<li>Il y a ~5 ans (2021) : prix non retrouvé. La capture archive.org du 14/04/2021 existe (<a href="https://web.archive.org/web/20210414074534/<a href="https://www.on-running.com/fr-fr/products/cloud"" target="_blank" rel="noopener">www.on-running.com</a> target="_blank" rel="noopener">archive</a>) mais le prix n'est pas dans le HTML brut (page chargée par script). Rien trouvé de fiable.</li>
+<li>Il y a ~10 ans (2016) : prix FR non retrouvé sur archive.org (la plus ancienne capture de la fiche date du 12/2019, sans prix lisible). Repère indirect, d'une année non précisée : une ancienne Cloud affichée 139,95 € de prix catalogue, 230 g, drop 6 mm (<a href="https://www.journaldutrail.com/gears/on-running-cloud.html" target="_blank" rel="noopener">Journal du Trail</a>, date non indiquée). Ce n'est pas un prix de 2016 prouvé.</li>
+<li>Autre repère : une Cloud testée le 07/09/2020 était à 169,95 € de prix catalogue (235 g, drop 8 mm). Ce n'est peut-être pas le même modèle. (<a href="https://www.journaldutrail.com/test-on-running-cloud.html" target="_blank" rel="noopener">Journal du Trail</a>, 07/09/2020)</li>
+<li>Inflation INSEE : coefficient non obtenu (le convertisseur de l'INSEE est interactif). Non calculé. (<a href="https://www.insee.fr/fr/information/2417794" target="_blank" rel="noopener">INSEE</a>, consulté le 08/12/2026)</li>
+<li>Fabrication aujourd'hui : « Pays d'origine : Viêt Nam » sur la fiche Cloud 6. (<a href="https://www.on.com/fr-fr/products/cloud-6-m-3mf1007/mens/black-white-shoes-3MF10070299" target="_blank" rel="noopener">on.com/fr-fr</a>, 08/12/2026)</li>
+<li>Fabrication hier : Rien trouvé de fiable pour la Cloud de 2016. Cherché : archive.org, Journal du Trail.</li>
+</ul>
+</section>
+<section class="bloc"><h2>3. Ce qu'il y a dedans</h2>
+<ul>
+<li>Matière indiquée sur la fiche : polyester. (<a href="https://www.on.com/fr-fr/products/cloud-6-m-3mf1007/mens/black-white-shoes-3MF10070299" target="_blank" rel="noopener">on.com/fr-fr</a>, 08/12/2026)</li>
+<li>Mesures labo de RunRepeat sur la Cloud 6 : poids 274 g (267 g annoncé par la marque), drop mesuré 8,8 mm (8 mm annoncé). Maille de tige respirante, bonne adhérence. Note globale 80/100. (<a href="https://runrepeat.com/on-cloud-6" target="_blank" rel="noopener">RunRepeat</a>, mis à jour 01/12/2026)</li>
+<li>Points faibles relevés par RunRepeat : tige peu résistante à l'usure au test à la râpe, soutien faible, « pas pour porter toute la journée ». Semelle extérieure jugée prometteuse. (<a href="https://runrepeat.com/on-cloud-6" target="_blank" rel="noopener">RunRepeat</a>, mis à jour 01/12/2026)</li>
+<li>Matières du catalogue en général : polyester et polyamide (vierges et recyclés, d'origine pétrole ou bio), EVA, caoutchouc, coton. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+</ul>
+</section>
+<section class="bloc"><h2>4. Le vrai coût</h2>
+<ul>
+<li>On externalise presque toute la fabrication. Le coût des ventes est surtout l'achat de produits finis, majoritairement en dollars, plus fret, droits de douane, contrôle qualité et redevances. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Marge brute 2025 de 62,8 %. Autrement dit, sur 100 de ventes nettes, 37,2 vont au coût des ventes, tout compris. Ce chiffre est global (toutes ventes, grossiste et direct), pas celui de la Cloud. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Estimation d'un magazine de consommateurs suisse : d'après Ktipp (données douanières juil.-oct. 2023), la Roger Advantage, vendue 190 CHF, aurait été achetée environ 17,86 CHF, soit plus de 10 fois. La Cloudtilt Loewe : environ 20,80 CHF d'achat pour 445 CHF en boutique. Estimations, On conteste ces chiffres (« informations fausses »). (<a href="https://www.swissinfo.ch/eng/business/is-swiss-footwear-brand-on-getting-too-greedy-for-its-own-good/49142750" target="_blank" rel="noopener">Swissinfo</a>, 19/01/2024)</li>
+<li>Aucun coût matière précis de la Cloud 6 trouvé. Rien trouvé de fiable.</li>
+</ul>
+</section>
+<section class="bloc"><h2>5. Éthique et litiges</h2>
+<ul>
+<li>Pays de production 2025 : environ 90 % des chaussures au Vietnam, 10 % en Indonésie. Vêtements et accessoires : 65 % Vietnam, 29 % Turquie, 6 % Chine. Presque tout est fait par des sous-traitants. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Good On You : note globale « It's a Start » ; Planète « It's a Start » ; Humains (droit du travail) « Not Good Enough » ; Animaux « It's a Start ». Note de février 2025. Motifs : pas de certification des conditions de travail dans la chaîne, production finale dans des pays à très haut risque, objectif de salaire vital limité au premier niveau de fournisseurs. (<a href="https://goodonyou.eco/is-on-running-sustainable/" target="_blank" rel="noopener">Good On You</a>, 18/04/2025)</li>
+<li>Indonésie : l'ONG suisse Public Eye a alerté On en novembre 2025 sur des atteintes aux droits syndicaux chez PT YNI, sous-traitant de rang 2. On dit avoir suspendu les nouvelles commandes et obtenu la réintégration de 64 syndiqués en avril. Version de On. (<a href="https://press.on-running.com/union-members-reinstated-at-indonesian-supplier-following-supply-chain-labor-allegations" target="_blank" rel="noopener">communiqué On</a>, 22/06/2026)</li>
+<li>Vietnam : en juin 2024, une enquête de la télévision suisse RTS met en cause la communication environnementale de On et son comportement vis-à-vis d'usines vietnamiennes (détail non relu par moi). (<a href="https://bhr.stern.nyu.edu/quick-take/why-roger-federer-finds-his-brand-in-the-crossfire-2/" target="_blank" rel="noopener">NYU Stern CHRB</a>, 20/06/2024)</li>
+<li>Salaires : d'après Ktipp, le salaire minimum vietnamien va d'environ 133 à 192 $ par mois selon la région. Le syndicat mondial IndustriALL indique que On n'a pas rejoint l'alliance « salaire vital ». On nie toute exploitation et cite des audits réguliers. (<a href="https://www.swissinfo.ch/eng/business/is-swiss-footwear-brand-on-getting-too-greedy-for-its-own-good/49142750" target="_blank" rel="noopener">Swissinfo</a>, 19/01/2024)</li>
+<li>Plainte pour écoblanchiment : en février 2025, la Fédération romande des consommateurs a déposé plainte contre On au sujet de la Cloudneo, vendue « 100 % recyclable ». On rejette les accusations et dit recycler plus de 90 % de chaque Cloudneo retournée. Aucun jugement trouvé. (<a href="https://www.swissinfo.ch/eng/multinational-companies/consumer-group-files-legal-complaint-against-swiss-shoemaker-on/88860685" target="_blank" rel="noopener">Swissinfo</a>, 11/02/2025)</li>
+<li>Procédures : On déclare ne pas être partie à un litige susceptible d'avoir un effet significatif sur ses comptes. (<a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a>, 03/03/2026)</li>
+<li>Non vérifié : Fashion Transparency Index, Remake, Safety Gate. Non cherchés.</li>
+</ul>
+</section>
+<section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
+<ol>
+<li>Environ 90 % des chaussures On sont fabriquées au Vietnam, alors que le 20-F dit que tous les produits sont « conçus en Suisse » ; la marque se présente comme suisse — <a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a></li>
+<li>Marge brute 2025 de 62,8 %, en hausse (60,6 % en 2024), sur 3,0 milliards de CHF de ventes — <a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">20-F 2025</a></li>
+<li>Pour une Cloud 6 vendue 160 €, le labo RunRepeat juge la hausse de prix par rapport à la Cloud 5 (140 $ → 160 $) sans justification, pour des changements minimes — <a href="https://runrepeat.com/on-cloud-6" target="_blank" rel="noopener">RunRepeat</a></li>
+</ol>
+<p><strong>Verdict (avis de Claude, à relire)</strong> : la Cloud 6 vaut son prix seulement si tu veux un modèle de ville léger et facile à enfiler ; le labo la note 80/100 et juge le prix trop haut face à la concurrence. Preuves minces sur le coût réel (aucune donnée matière, une seule estimation de presse sur un autre modèle) et aucun prix de 2016 ou 2021 retrouvé.</p>
+<p><strong>Ce qui manque pour aller plus loin</strong></p>
+<ul>
+<li>Prix FR de la Cloud en 2016 et 2021 : archive.org ne rend pas le prix (page chargée par script) ; chercher un revendeur archivé (i-run, Alltricks) ou un communiqué de lancement.</li>
+<li>Part exacte de Federer : à chercher dans un dépôt SEC (13G/13D) ou une source presse primaire.</li>
+<li>Prix de la Cloud 6 Waterproof (180 €) et du Cloudmonster à revérifier à l'écran ; rapport d'impact On (liste des usines) non ouvert.</li>
+</ul>
+</section>
+<section class="bloc sources" id="sources"><h2>Sources</h2>
+<ul>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1858985/000185898526000008/onholdingag-20251231.htm" target="_blank" rel="noopener">www.sec.gov</a></li>
+<li><a href="https://ca.news.yahoo.com/federer-backed-shoemaker-valued-over-173452314.html" target="_blank" rel="noopener">ca.news.yahoo.com</a></li>
+<li><a href="https://www.on.com/fr-fr/products/cloud-6-m-3mf1007/mens/black-white-shoes-3MF10070299" target="_blank" rel="noopener">www.on.com</a></li>
+<li><a href="https://runrepeat.com/on-cloud-6" target="_blank" rel="noopener">runrepeat.com</a></li>
+<li><a href="https://web.archive.org/web/20210414074534/https://www.on-running.com/fr-fr/products/cloud" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://www.journaldutrail.com/gears/on-running-cloud.html" target="_blank" rel="noopener">www.journaldutrail.com</a></li>
+<li><a href="https://www.journaldutrail.com/test-on-running-cloud.html" target="_blank" rel="noopener">www.journaldutrail.com</a></li>
+<li><a href="https://www.insee.fr/fr/information/2417794" target="_blank" rel="noopener">www.insee.fr</a></li>
+<li><a href="https://www.swissinfo.ch/eng/business/is-swiss-footwear-brand-on-getting-too-greedy-for-its-own-good/49142750" target="_blank" rel="noopener">www.swissinfo.ch</a></li>
+<li><a href="https://www.swissinfo.ch/eng/multinational-companies/consumer-group-files-legal-complaint-against-swiss-shoemaker-on/88860685" target="_blank" rel="noopener">www.swissinfo.ch</a></li>
+<li><a href="https://goodonyou.eco/is-on-running-sustainable/" target="_blank" rel="noopener">goodonyou.eco</a></li>
+<li><a href="https://press.on-running.com/union-members-reinstated-at-indonesian-supplier-following-supply-chain-labor-allegations" target="_blank" rel="noopener">press.on-running.com</a></li>
+<li><a href="https://bhr.stern.nyu.edu/quick-take/why-roger-federer-finds-his-brand-in-the-crossfire-2/" target="_blank" rel="noopener">bhr.stern.nyu.edu</a></li>
+</ul>
+</section></main></body></html>

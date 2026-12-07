@@ -1,0 +1,137 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<title>Arte Antwerp · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur. L'important se reconnaît par le verre, le dégradé et l'aura grise qui bouge. */
+:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#8a8a8a;--trait:rgba(10,10,10,.09);--blanc:#fff;
+--ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121 24.4%,1.137 26.3%,1.131 28.6%,1.103 31.5%,1.014 38.2%,.981 42.4%,.966 46.5%,.968 52.2%,1.002 66.2%,1.004 75%,1);
+--doux:cubic-bezier(.2,.8,.2,1)}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+html,body{overflow-x:clip}
+body{background:var(--blanc);color:var(--noir);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+-webkit-font-smoothing:antialiased;padding:max(20px,env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,10,10,.28);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s var(--doux)}
+a:hover{text-decoration-color:var(--noir)}
+.retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--gris);text-decoration:none}
+.retour::before{content:"←"}
+.tete{padding:28px 2px 22px}
+.sur{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-clair)}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-top:6px}
+.intro,.meta{color:var(--gris);margin-top:12px;max-width:34em}
+.meta{font-size:15px}
+h2{font-size:20px;letter-spacing:-.01em;line-height:1.25;margin-bottom:12px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:16px}
+p+p{margin-top:10px}
+ul,ol{padding-left:20px}
+li{margin:0 0 10px}
+li::marker{color:var(--gris-clair)}
+li a,p a{font-size:.88em;color:var(--gris)}
+.liste .carte{color:var(--noir);font-size:inherit}
+code{font:14px ui-monospace,Menlo,monospace;background:rgba(10,10,10,.05);padding:1px 5px;border-radius:6px}
+/* blocs : sans cadre, séparés par un fin trait */
+.bloc{padding:26px 2px;border-top:1px solid var(--trait);position:relative}
+.sources li{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
+.sources li a{font-size:13px}
+/* élément clé : verre dépoli simulé (sans backdrop-filter) + aura grise qui bouge derrière */
+.cle{position:relative;isolation:isolate;border:1px solid rgba(10,10,10,.08);border-radius:24px;padding:24px 20px;margin:8px -6px 26px;
+background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -24px rgba(0,0,0,.28)}
+.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;border-radius:40%;
+background:radial-gradient(42% 46% at 30% 35%,rgba(10,10,10,.16),transparent 70%),radial-gradient(38% 40% at 72% 62%,rgba(10,10,10,.11),transparent 72%),radial-gradient(30% 34% at 55% 20%,rgba(120,120,120,.12),transparent 70%);
+animation:aura 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes aura{0%{transform:translate3d(-4%,-2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,3%,0) rotate(8deg) scale(1.06)}100%{transform:translate3d(-2%,4%,0) rotate(-6deg) scale(.97)}}
+.cle h2{font-size:22px}
+.cle ol>li{font-size:17px;margin-bottom:14px}
+/* index : la liste */
+.liste{padding:8px}
+.liste ol{list-style:none;padding:0}
+.liste li{margin:0;animation:monte .7s var(--ressort) both;animation-delay:calc(var(--i)*45ms)}
+.carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:18px;text-decoration:none;
+transition:transform .5s var(--ressort),background-color .25s var(--doux)}
+.liste li+li .carte{border-top:1px solid var(--trait);border-radius:0 0 18px 18px}
+.carte:hover{background:rgba(10,10,10,.035)}
+.carte:active{transform:scale(.975);transition-duration:.12s}
+.nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.nb{font-size:13px;color:var(--gris-clair);align-self:center;white-space:nowrap}
+.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+.fait a{text-decoration:none;pointer-events:none}
+.carte::after{content:"→";position:absolute;opacity:0}
+footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
+/* entrée des pages */
+.tete,.bloc{animation:monte .8s var(--ressort) both}
+.bloc{animation-delay:.08s}
+@keyframes monte{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--doux)}
+:focus-visible{outline:2px solid var(--noir);outline-offset:3px;border-radius:10px}
+@media (min-width:900px){body{font-size:18px;padding-top:48px}.cle{margin-left:-24px;margin-right:-24px;padding:32px 28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style></head>
+<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>Arte Antwerp</h1><p class="meta">9 sources · chaque fait a sa source · <a href="#faits">Les 3 faits</a></p></header><p>Correction du brief : le fondateur n'est pas « Bram Vanderveken ». Les sources donnent Bertony Da Silva.</p>
+<section class="bloc"><h2>1. Identité et propriété</h2>
+<ul>
+<li>Fondateur et directeur créatif : Bertony Da Silva. Marque lancée en 2009 avec une capsule de T-shirts. (<a href="https://press.mad.brussels/here-are-the-winners-of-the-belgian-fashion-awards-2025" target="_blank" rel="noopener">Belgian Fashion Awards 2025, communiqué mad.brussels</a>, consulté le 08/12/2026)</li>
+<li>Société qui vend sur arte-antwerp.com : « Arternative Bvba », n° BE0643646369, Kammenstraat 45, 2000 Anvers. (<a href="https://arte-antwerp.com/pages/terms-conditions" target="_blank" rel="noopener">CGV du site officiel</a>, consulté le 08/12/2026)</li>
+<li>Registre BCE : Arternative, active, créée le 26/11/2015, forme BV (ex-BVBA), un seul administrateur cité : Bertony da Silva Gaspar (gérant depuis la création), 3 unités d'établissement, activités : vente de vêtements au détail et conception de vêtements. (<a href="https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0643646369" target="_blank" rel="noopener">BCE/KBO</a>, données du 06/12/2026)</li>
+<li>Actionnaires : Rien trouvé de fiable. Ni le registre BCE ni l'agrégateur Busibee ne les listent ; ils sont dans les comptes déposés à la BNB et le Moniteur belge, non consultés. Aucune source trouvée sur un investisseur ou un rachat (recherches : presse, Busibee, BCE). Le seul administrateur public est le fondateur, ce qui ne prouve pas qu'il détient le capital.</li>
+<li>Comptes annuels (via l'agrégateur Busibee, qui reprend les dépôts BNB ; le CA n'est pas publié, seulement la marge brute) : marge brute 4,30 M€ en 2025, 3,74 M€ en 2024, 2,11 M€ en 2023, 1,04 M€ en 2022, 0,66 M€ en 2021, 0,27 M€ en 2020. Résultat net 871 k€ (2025), 1,21 M€ (2024). Fonds propres 2,49 M€ (2025). Effectif 2025 : 25,5 équivalents temps plein. (<a href="https://busibee.be/en/0643646369-arternative" target="_blank" rel="noopener">Busibee, Arternative</a>, consulté le 08/12/2026)</li>
+<li>Récompense : « Company of the Year » aux Belgian Fashion Awards, 18/11/2025 ; première boutique hors Belgique ouverte à Paris en septembre 2024 ; collaboration récente avec adidas. (<a href="https://press.mad.brussels/here-are-the-winners-of-the-belgian-fashion-awards-2025" target="_blank" rel="noopener">mad.brussels</a>, consulté le 08/12/2026)</li>
+<li>Entrepôt d'expédition aux Pays-Bas (« Worldwide shipping from our warehouse in the Netherlands »). (<a href="https://arte-antwerp.com/pages/faq" target="_blank" rel="noopener">FAQ officielle</a>, consulté le 08/12/2026)</li>
+</ul>
+</section>
+<section class="bloc"><h2>2. La pièce iconique</h2>
+<p>Pas de pièce « iconique » désignée par la marque ; on prend les hoodies, la catégorie la plus comparable.</p>
+<ul>
+<li>Prix actuels, page hoodies du site officiel, en € : Arte Pixel Hoodie 105 €, Duo Logo Hoodie 130 €, Disposable / Pink Serial / City Hoodie 140 €, Cor Hoodie 150 €, Plaid Hoodie Shirt 175 €. (<a href="https://arte-antwerp.com/collections/hoodies" target="_blank" rel="noopener">arte-antwerp.com/collections/hoodies</a>, lu le 08/12/2026 ; lu depuis un serveur hors France, devise € affichée, à revérifier à l'écran sur la version FR)</li>
+<li>Arte Pixel Hoodie Black : 135 € sur une capture du 03/08/2025, 105 € aujourd'hui. Baisse ou promotion : cause non vérifiée. (<a href="https://web.archive.org/web/20250803015330id_/<a href="https://arte-antwerp.com/products/arte-pixel-hoodie-black"" target="_blank" rel="noopener">arte-antwerp.com</a> target="_blank" rel="noopener">archive.org, 03/08/2025</a>, consulté le 08/12/2026)</li>
+<li>Il y a ~5 ans : Holden Heart Hoodie à 120 € (4 coloris) sur la page hoodies du 15/01/2021. (<a href="https://web.archive.org/web/20210115172152id_/<a href="https://arte-antwerp.com/collections/hoodies"" target="_blank" rel="noopener">arte-antwerp.com</a> target="_blank" rel="noopener">archive.org, 15/01/2021</a>, consulté le 08/12/2026) Le prix d'un hoodie est donc dans la même zone (105 à 150 €) qu'en 2021 (120 €). Inflation INSEE : non cherchée.</li>
+<li>Il y a ~10 ans (2016) : Rien trouvé de fiable (marque alors presque sans comptes ; archive non explorée).</li>
+<li>Fabrication : « 100 % coton, produit au Portugal » sur la fiche du Pixel Hoodie en 2025 ; « 100 % coton, fabriqué au Portugal » sur la fiche du Holden Heart Hoodie en 2021. (<a href="https://web.archive.org/web/20250803015330id_/<a href="https://arte-antwerp.com/products/arte-pixel-hoodie-black"" target="_blank" rel="noopener">arte-antwerp.com</a> target="_blank" rel="noopener">archive.org 2025</a>, <a href="https://web.archive.org/web/20210225164904id_/<a href="https://arte-antwerp.com/products/holden-heart-hoodie-black"" target="_blank" rel="noopener">arte-antwerp.com</a> target="_blank" rel="noopener">archive.org 2021</a>, consultés le 08/12/2026) Valable pour ces hoodies ; les autres pièces (vestes, cuir, maille) non vérifiées.</li>
+</ul>
+</section>
+<section class="bloc"><h2>3. Ce qu'il y a dedans</h2>
+<ul>
+<li>Hoodies : 100 % coton (même sources que ci-dessus). Grammage, épaisseur, coutures : Rien trouvé de fiable (fiche produit courante bloquée en 429 ; pas de test indépendant trouvé).</li>
+</ul>
+</section>
+<section class="bloc"><h2>4. Le vrai coût</h2>
+<ul>
+<li>Rien trouvé de fiable sur le coût de fabrication. Seul repère financier public : marge brute 4,30 M€ en 2025 pour 871 k€ de résultat net, soit environ 20 % de la marge brute en bénéfice net (calcul : 870 614 / 4 299 483). Le CA n'étant pas publié, on ne peut pas en déduire une marge sur un hoodie. (<a href="https://busibee.be/en/0643646369-arternative" target="_blank" rel="noopener">Busibee</a>, consulté le 08/12/2026)</li>
+</ul>
+</section>
+<section class="bloc"><h2>5. Éthique et litiges</h2>
+<ul>
+<li>Aucune note Good On You ni Fashion Transparency Index trouvée pour Arte Antwerp. Aucun litige trouvé. (recherches : Good On You, FTI, web ; absence de résultat n'est pas une preuve d'absence)</li>
+<li>Le site officiel ne donne aucune information sur la production ou la durabilité dans sa FAQ. (<a href="https://arte-antwerp.com/pages/faq" target="_blank" rel="noopener">FAQ</a>, consulté le 08/12/2026)</li>
+<li>Avis clients Trustpilot : des plaintes sur un colis perdu ; non vérifié, non retenu comme fait.</li>
+</ul>
+</section>
+<section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
+<ol>
+<li>La marge brute de la société est passée de 0,27 M€ en 2020 à 4,30 M€ en 2025, avec 25,5 équivalents temps plein. — <a href="https://busibee.be/en/0643646369-arternative" target="_blank" rel="noopener">Busibee</a></li>
+<li>Le prix d'un hoodie n'a presque pas bougé : 120 € en janvier 2021, 105 à 150 € aujourd'hui, toujours fabriqué au Portugal. — <a href="https://web.archive.org/web/20210115172152id_/<a href="https://arte-antwerp.com/collections/hoodies"" target="_blank" rel="noopener">arte-antwerp.com</a> target="_blank" rel="noopener">archive.org 2021</a>, <a href="https://arte-antwerp.com/collections/hoodies" target="_blank" rel="noopener">site officiel</a></li>
+<li>La société portait l'ancien nom Arternative et son seul administrateur public est le fondateur lui-même, sans investisseur connu dans les sources trouvées. — <a href="https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0643646369" target="_blank" rel="noopener">BCE</a></li>
+</ol>
+<p><strong>Verdict (avis de Claude, à relire)</strong> : un hoodie à 105 à 150 €, 100 % coton fait au Portugal, est dans la fourchette d'une marque de créateur de streetwear ; le prix vaut le coup seulement s'il est à 105 € ou en promotion, car je n'ai aucune preuve sur le grammage ni la qualité de fabrication (preuves minces).</p>
+<p><strong>Ce qui manque pour aller plus loin</strong></p>
+<ul>
+<li>Actionnaires : lire les comptes déposés à la BNB ou le Moniteur belge de Arternative (0643.646.369).</li>
+<li>Prix du jour à revérifier à l'écran sur arte-antwerp.com/fr, et pourquoi le Pixel Hoodie est passé de 135 à 105 €.</li>
+<li>Fiche produit courante (grammage, pays de fabrication des autres pièces), prix de 2016, inflation INSEE.</li>
+</ul>
+</section>
+<section class="bloc sources" id="sources"><h2>Sources</h2>
+<ul>
+<li><a href="https://press.mad.brussels/here-are-the-winners-of-the-belgian-fashion-awards-2025" target="_blank" rel="noopener">press.mad.brussels</a></li>
+<li><a href="https://arte-antwerp.com/pages/terms-conditions" target="_blank" rel="noopener">arte-antwerp.com</a></li>
+<li><a href="https://arte-antwerp.com/pages/faq" target="_blank" rel="noopener">arte-antwerp.com</a></li>
+<li><a href="https://arte-antwerp.com/collections/hoodies" target="_blank" rel="noopener">arte-antwerp.com</a></li>
+<li><a href="https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0643646369" target="_blank" rel="noopener">kbopub.economie.fgov.be</a></li>
+<li><a href="https://busibee.be/en/0643646369-arternative" target="_blank" rel="noopener">busibee.be</a></li>
+<li><a href="https://web.archive.org/web/20210115172152id_/https://arte-antwerp.com/collections/hoodies" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20210225164904id_/https://arte-antwerp.com/products/holden-heart-hoodie-black" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20250803015330id_/https://arte-antwerp.com/products/arte-pixel-hoodie-black" target="_blank" rel="noopener">web.archive.org</a></li>
+</ul>
+</section></main></body></html>

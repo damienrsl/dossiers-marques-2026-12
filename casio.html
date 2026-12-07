@@ -1,0 +1,151 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<title>Casio (angle G-Shock) · dossier</title><style>/* Noir et blanc (consigne du 08/12) : aucune couleur. L'important se reconnaît par le verre, le dégradé et l'aura grise qui bouge. */
+:root{--noir:#0a0a0a;--gris:#5c5c5c;--gris-clair:#8a8a8a;--trait:rgba(10,10,10,.09);--blanc:#fff;
+--ressort:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121 24.4%,1.137 26.3%,1.131 28.6%,1.103 31.5%,1.014 38.2%,.981 42.4%,.966 46.5%,.968 52.2%,1.002 66.2%,1.004 75%,1);
+--doux:cubic-bezier(.2,.8,.2,1)}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+html,body{overflow-x:clip}
+body{background:var(--blanc);color:var(--noir);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+-webkit-font-smoothing:antialiased;padding:max(20px,env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,10,10,.28);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s var(--doux)}
+a:hover{text-decoration-color:var(--noir)}
+.retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--gris);text-decoration:none}
+.retour::before{content:"←"}
+.tete{padding:28px 2px 22px}
+.sur{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-clair)}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-top:6px}
+.intro,.meta{color:var(--gris);margin-top:12px;max-width:34em}
+.meta{font-size:15px}
+h2{font-size:20px;letter-spacing:-.01em;line-height:1.25;margin-bottom:12px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:16px}
+p+p{margin-top:10px}
+ul,ol{padding-left:20px}
+li{margin:0 0 10px}
+li::marker{color:var(--gris-clair)}
+li a,p a{font-size:.88em;color:var(--gris)}
+.liste .carte{color:var(--noir);font-size:inherit}
+code{font:14px ui-monospace,Menlo,monospace;background:rgba(10,10,10,.05);padding:1px 5px;border-radius:6px}
+/* blocs : sans cadre, séparés par un fin trait */
+.bloc{padding:26px 2px;border-top:1px solid var(--trait);position:relative}
+.sources li{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
+.sources li a{font-size:13px}
+/* élément clé : verre dépoli simulé (sans backdrop-filter) + aura grise qui bouge derrière */
+.cle{position:relative;isolation:isolate;border:1px solid rgba(10,10,10,.08);border-radius:24px;padding:24px 20px;margin:8px -6px 26px;
+background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -24px rgba(0,0,0,.28)}
+.aura{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;border-radius:40%;
+background:radial-gradient(42% 46% at 30% 35%,rgba(10,10,10,.16),transparent 70%),radial-gradient(38% 40% at 72% 62%,rgba(10,10,10,.11),transparent 72%),radial-gradient(30% 34% at 55% 20%,rgba(120,120,120,.12),transparent 70%);
+animation:aura 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes aura{0%{transform:translate3d(-4%,-2%,0) rotate(0) scale(1)}50%{transform:translate3d(3%,3%,0) rotate(8deg) scale(1.06)}100%{transform:translate3d(-2%,4%,0) rotate(-6deg) scale(.97)}}
+.cle h2{font-size:22px}
+.cle ol>li{font-size:17px;margin-bottom:14px}
+/* index : la liste */
+.liste{padding:8px}
+.liste ol{list-style:none;padding:0}
+.liste li{margin:0;animation:monte .7s var(--ressort) both;animation-delay:calc(var(--i)*45ms)}
+.carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:18px;text-decoration:none;
+transition:transform .5s var(--ressort),background-color .25s var(--doux)}
+.liste li+li .carte{border-top:1px solid var(--trait);border-radius:0 0 18px 18px}
+.carte:hover{background:rgba(10,10,10,.035)}
+.carte:active{transform:scale(.975);transition-duration:.12s}
+.nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.nb{font-size:13px;color:var(--gris-clair);align-self:center;white-space:nowrap}
+.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+.fait a{text-decoration:none;pointer-events:none}
+.carte::after{content:"→";position:absolute;opacity:0}
+footer{margin-top:20px;padding:0 4px;font-size:13px;color:var(--gris-clair)}
+/* entrée des pages */
+.tete,.bloc{animation:monte .8s var(--ressort) both}
+.bloc{animation-delay:.08s}
+@keyframes monte{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--doux)}
+:focus-visible{outline:2px solid var(--noir);outline-offset:3px;border-radius:10px}
+@media (min-width:900px){body{font-size:18px;padding-top:48px}.cle{margin-left:-24px;margin-right:-24px;padding:32px 28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style></head>
+<body><main><a class="retour" href="./">Les 10 dossiers</a><header class="tete"><p class="sur">Dossier marque · 08/12/2026</p><h1>Casio (angle G-Shock)</h1><p class="meta">14 sources · chaque fait a sa source · <a href="#faits">Les 3 faits</a></p></header><section class="bloc"><h2>1. Identité et propriété</h2>
+<ul>
+<li>Casio Computer Co., Ltd. est cotée à Tokyo, code 6952. Président et CEO : Shin Takano. (<a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/2026/20260731e.pdf" target="_blank" rel="noopener">communiqué Casio du 31/07/2026</a>, consulté le 08/12/2026)</li>
+<li>Exercice clos le 31/03/2025 : CA consolidé 261 757 M¥ (268 828 M¥ l'année d'avant). Segment Timepieces : 166 127 M¥, soit 63,5 % du CA (calcul sur les chiffres du rapport). (<a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/library/annual/2025/fd-2025-en.pdf" target="_blank" rel="noopener">Financial Data 2025, rapport annuel Casio</a>, consulté le 08/12/2026)</li>
+<li>Exercice clos le 31/03/2026 : CA 276 267 M¥, résultat d'exploitation 23 071 M¥. Je n'ai pas le détail horlogerie de cet exercice. (<a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/2026/20260731e.pdf" target="_blank" rel="noopener">communiqué Casio du 31/07/2026</a>, consulté le 08/12/2026)</li>
+<li>Le même communiqué attribue la bonne marche de l'horlogerie à G-SHOCK et CASIO WATCH, « les deux marques phares ». (<a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/2026/20260731e.pdf" target="_blank" rel="noopener">communiqué</a>, 31/07/2026)</li>
+<li>Inventeur : Kikuo Ibe a proposé en 1981 « une montre solide qui survive à une chute ». La DW-5000C-1A, première G-Shock, sort en 1983. (<a href="https://www.nippon.com/en/articles/-/16086" target="_blank" rel="noopener">Nippon.com</a>, consulté le 08/12/2026)</li>
+</ul>
+</section>
+<section class="bloc"><h2>2. La pièce iconique</h2>
+<ul>
+<li>Modèle retenu : G-Shock <strong>DW-5600UE-1</strong> (référence FR DW-5600UE-1ER), héritière de la DW-5600E-1V.</li>
+<li>Prix actuel FR : 99,90 € sur la fiche casio.com/fr (prix relevé le 13/04/2025 sur archive.org, à revérifier : le site bloque la lecture directe, 403). (<a href="https://web.archive.org/web/20250413082521/<a href="https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
+<li>Prix ~2020 : DW-5600E-1VER, « prix de vente conseillé » 99,90 € (relevé sur archive.org le 27/03/2020, à revérifier). (<a href="https://web.archive.org/web/20200327085552/<a href="https://www.casio-europe.com/fr/produits/montres/g-shock/dw-5600e-1ver/"" target="_blank" rel="noopener">www.casio-europe.com</a> target="_blank" rel="noopener">archive.org</a>, 27/03/2020)</li>
+<li>Même prix 99,90 € sur la capture du 25/03/2019. (<a href="https://web.archive.org/web/20190325221933/<a href="https://www.casio-europe.com/fr/produits/montres/g-shock/dw-5600e-1ver/"" target="_blank" rel="noopener">www.casio-europe.com</a> target="_blank" rel="noopener">archive.org</a>, 25/03/2019)</li>
+<li>Prix ~2015 : rien trouvé de fiable. La capture du 31/10/2016 existe mais n'affiche pas de prix. (<a href="https://web.archive.org/web/20161031023726/<a href="http://www.casio-europe.com:80/fr/produits/montres/g-shock/dw-5600e-1ver/"" target="_blank" rel="noopener">www.casio-europe.com:80</a> target="_blank" rel="noopener">archive.org</a>, 31/10/2016) Cherché : casio-europe.com et casio.com/fr via archive.org.</li>
+<li>Inflation INSEE (taux annuels moyens 2019 à 2025 : 1,1 / 0,5 / 1,6 / 5,2 / 4,9 / 2,0 / 0,9 %). Le cumul 2019-2025 est d'environ +17 %, calcul fait à partir de ces taux, non publié tel quel par l'Insee. (<a href="https://www.insee.fr/fr/statistiques/4268033" target="_blank" rel="noopener">INSEE</a>, consulté le 08/12/2026)</li>
+<li>Lieu de fabrication de la DW-5600 : rien trouvé de fiable. Casio ne l'indique pas sur la fiche FR. Un résultat de recherche d'un détaillant évoque « Made in China », mais je n'ai pas pu ouvrir la page : non retenu.</li>
+<li>Le prix du jour (12/2026) n'est pas relevé à l'écran.</li>
+</ul>
+</section>
+<section class="bloc"><h2>3. Ce qu'il y a dedans</h2>
+<p>Fiche officielle FR de la DW-5600UE-1 (capture du 13/04/2025) :</p>
+<ul>
+<li>Boîtier et bracelet en résine, verre minéral, 48,9 × 42,8 × 13,4 mm, 52 g. (<a href="https://web.archive.org/web/20250413082521/<a href="https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
+<li>Étanche jusqu'à 20 bar (soit 200 m), structure « résistance aux chocs ». (<a href="https://web.archive.org/web/20250413082521/<a href="https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
+<li>Pile CR2016, autonomie annoncée 5 ans ; précision ±15 secondes par mois ; module 3525 (numéro vu dans le lien du guide d'utilisation). (<a href="https://web.archive.org/web/20250413082521/<a href="https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
+<li>Principe de la structure, d'après Ibe : un système d'amortissement en cinq étages, le cinquième étant un module « flottant » dans un creux. (<a href="https://www.dezeen.com/2016/10/21/g-shock-watch-inventor-casio-kikuo-ibe-design-indestructible-prototypes-interview/" target="_blank" rel="noopener">Dezeen</a>, 21/10/2016)</li>
+<li>Comparaison, <strong>MRG-B5000D-1</strong> (MR-G) : titane, verre saphir antireflet, 20 bar, solaire, « Fabriquée au Japon ». Prix FR 3 500 €. (<a href="https://web.archive.org/web/20250413110816/<a href="https://www.casio.com/fr/watches/gshock/product.MRG-B5000D-1/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
+<li>Autre MR-G relevée, <strong>MRG-B2100B-1A</strong> : titane/Cobarion, saphir, 20 bar, « Fabriquée au Japon », 5 000 €. (<a href="https://web.archive.org/web/20250413110222/<a href="https://www.casio.com/fr/watches/gshock/product.MRG-B2100B-1A/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">archive.org</a>, 13/04/2025)</li>
+</ul>
+</section>
+<section class="bloc"><h2>4. Le vrai coût</h2>
+<ul>
+<li>Coût de fabrication de la DW-5600 : rien trouvé de fiable (pas d'estimation sourcée). Cherché : fiches Casio, presse horlogère.</li>
+<li>Écart de prix de vente : 3 500 € contre 99,90 €, soit environ 35 fois (calcul sur les deux prix ci-dessus). Casio annonce la même étanchéité (20 bar) sur les deux.</li>
+<li>Usines : Yamagata Casio est la « mère » des G-Shock et fabrique tous les mouvements MR-G. (<a href="https://web.archive.org/web/20250920125157/<a href="https://gshock.casio.com/intl/products/mr-g/about/watchmaking/"" target="_blank" rel="noopener">gshock.casio.com</a> target="_blank" rel="noopener">Casio, page MR-G, capture du 20/09/2025</a>, 20/09/2025)</li>
+<li>Les MR-G sont montées sur une « Premium Production Line » avec des artisans certifiés, d'après Casio (source de la marque). (<a href="https://web.archive.org/web/20250920125157/<a href="https://gshock.casio.com/intl/products/mr-g/about/watchmaking/"" target="_blank" rel="noopener">gshock.casio.com</a> target="_blank" rel="noopener">Casio, même page</a>, 20/09/2025)</li>
+<li>En 2018, le directeur de Yamagata Casio la décrivait comme « la seule base de production au Japon », avec trois bases en Chine et une en Thaïlande. Chiffre de 2018, à revérifier. (<a href="https://web.archive.org/web/20181005132856/<a href="https://www.business-standard.com/article/news-ani/casio-completes-new-facility-to-produce-g-shock-watches-118100500609_1.html"" target="_blank" rel="noopener">www.business-standard.com</a> target="_blank" rel="noopener">Business Standard, capture du 05/10/2018</a>, 05/10/2018)</li>
+</ul>
+</section>
+<section class="bloc"><h2>5. Éthique et litiges</h2>
+<ul>
+<li>Rançongiciel : accès non autorisé aux serveurs de Casio le 05/10/2024. Casio compte environ 8 478 personnes touchées (6 456 employés, 1 931 partenaires, 91 clients ; total = ma somme). Pas de numéros de carte bancaire touchés, d'après Casio. (<a href="https://world.casio.com/news/2025/0107-incident/" target="_blank" rel="noopener">Casio</a>, 07/01/2025)</li>
+<li>Impact financier de l'attaque : voir le rapport annuel. Quartr cite 13 Md¥ de ventes perdues, je ne l'ai pas ouvert : non retenu.</li>
+<li>Conditions de travail, audits fournisseurs, Good On You, Open Supply Hub : rien trouvé de fiable. Cherché : recherche web sur audits et droits humains, aucun résultat exploitable. Non vérifié sur Good On You, Remake, Clear Fashion.</li>
+</ul>
+</section>
+<section class="bloc cle" id="faits"><div class="aura" aria-hidden="true"></div><h2>6. Les 3 faits les plus surprenants</h2>
+<ol>
+<li>Le prix FR de la DW-5600E reste à 99,90 € en 2019, 2020 et 2025, alors que les prix à la consommation ont monté d'environ 17 % entre 2019 et 2025 (calcul). — <a href="https://web.archive.org/web/20190325221933/<a href="https://www.casio-europe.com/fr/produits/montres/g-shock/dw-5600e-1ver/"" target="_blank" rel="noopener">www.casio-europe.com</a> target="_blank" rel="noopener">archive.org 2019</a>, <a href="https://web.archive.org/web/20250413082521/<a href="https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">archive.org 2025</a>, <a href="https://www.insee.fr/fr/statistiques/4268033" target="_blank" rel="noopener">INSEE</a></li>
+<li>Casio annonce 20 bar sur la DW-5600UE à 99,90 € comme sur la MR-G à 3 500 € : l'écart de prix (environ 35 fois) vient du titane, du saphir, de la fabrication au Japon, pas de l'étanchéité. — <a href="https://web.archive.org/web/20250413082521/<a href="https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">DW-5600UE</a>, <a href="https://web.archive.org/web/20250413110816/<a href="https://www.casio.com/fr/watches/gshock/product.MRG-B5000D-1/"" target="_blank" rel="noopener">www.casio.com</a> target="_blank" rel="noopener">MRG-B5000D-1</a></li>
+<li>L'horlogerie fait 63,5 % du CA de Casio (166 Md¥ sur 262 Md¥, exercice clos 03/2025) : la calculatrice est devenue minoritaire. — <a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/library/annual/2025/fd-2025-en.pdf" target="_blank" rel="noopener">Financial Data 2025</a></li>
+</ol>
+<p><strong>Verdict (avis de Claude, à relire)</strong> : à 99,90 € et sans hausse depuis 2019, la DW-5600 semble valoir son prix ; les MR-G à 3 500 à 5 000 € valent leur prix seulement pour qui veut du titane, du saphir et du Made in Japan, pas pour l'étanchéité. Preuves minces : coût de fabrication et pays d'assemblage de la DW-5600 non trouvés.</p>
+<p><strong>Ce qui manque pour aller plus loin</strong></p>
+<ul>
+<li>Prix du jour (12/2026) de la DW-5600UE-1 sur casio.com/fr, relevé à l'écran.</li>
+<li>Pays d'assemblage de la DW-5600 (photo du fond de boîtier) et prix ~2015.</li>
+<li>Détail horlogerie de l'exercice clos 03/2026 (rapport annuel FY2026) et audits fournisseurs.</li>
+</ul>
+</section>
+<section class="bloc sources" id="sources"><h2>Sources</h2>
+<ul>
+<li><a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/2026/20260731e.pdf" target="_blank" rel="noopener">world.casio.com</a></li>
+<li><a href="https://world.casio.com/content/dam/casio/global/corporate/en/ir/library/annual/2025/fd-2025-en.pdf" target="_blank" rel="noopener">world.casio.com</a></li>
+<li><a href="https://www.nippon.com/en/articles/-/16086" target="_blank" rel="noopener">www.nippon.com</a></li>
+<li><a href="https://www.dezeen.com/2016/10/21/g-shock-watch-inventor-casio-kikuo-ibe-design-indestructible-prototypes-interview/" target="_blank" rel="noopener">www.dezeen.com</a></li>
+<li><a href="https://web.archive.org/web/20250413082521/https://www.casio.com/fr/watches/gshock/product.DW-5600UE-1/" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20200327085552/https://www.casio-europe.com/fr/produits/montres/g-shock/dw-5600e-1ver/" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20190325221933/https://www.casio-europe.com/fr/produits/montres/g-shock/dw-5600e-1ver/" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20161031023726/http://www.casio-europe.com:80/fr/produits/montres/g-shock/dw-5600e-1ver/" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20250413110816/https://www.casio.com/fr/watches/gshock/product.MRG-B5000D-1/" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20250413110222/https://www.casio.com/fr/watches/gshock/product.MRG-B2100B-1A/" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20250920125157/https://gshock.casio.com/intl/products/mr-g/about/watchmaking/" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://web.archive.org/web/20181005132856/https://www.business-standard.com/article/news-ani/casio-completes-new-facility-to-produce-g-shock-watches-118100500609_1.html" target="_blank" rel="noopener">web.archive.org</a></li>
+<li><a href="https://world.casio.com/news/2025/0107-incident/" target="_blank" rel="noopener">world.casio.com</a></li>
+<li><a href="https://www.insee.fr/fr/statistiques/4268033" target="_blank" rel="noopener">www.insee.fr</a></li>
+</ul>
+</section></main></body></html>
