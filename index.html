@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,10,10,.4
 .retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--gris);text-decoration:none}
 .retour::before{content:"←"}
 .tete{padding:24px 2px 20px}
-.sur{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--gris-clair)}
+.sur{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--gris-clair)}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-top:6px}
 .intro,.meta{color:var(--gris);margin-top:12px;max-width:34em}
 .meta{font-size:15px}
@@ -43,35 +43,37 @@ summary:active{opacity:.6}
 details::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--doux),content-visibility .45s allow-discrete}
 details[open]::details-content{block-size:auto}
 .corps{padding:2px 2px 22px}
-details[open] .corps{animation:monte .5s var(--doux) both}
-.sources li{font-size:14px;margin:0;overflow-wrap:anywhere}
-.sources li a{display:inline-block;padding:12px 0;font-size:14px}
+details[open] .corps{animation:monte-o .35s var(--doux) both,monte-t .6s var(--ressort) both}
+.sources li{font-size:15px;margin:0;overflow-wrap:anywhere}
+.sources li a{display:inline-block;padding:12px 0;font-size:15px}
 /* élément clé : verre (voile blanc dégradé) au-dessus d'une aura grise qui bouge, contenue dans le verre */
-.cle{position:relative;isolation:isolate;overflow:clip;border:1px solid rgba(10,10,10,.1);border-radius:24px;padding:24px 20px;margin:4px -6px 22px;
+.cle{position:relative;isolation:isolate;overflow:clip;border:1px solid rgba(10,10,10,.16);outline:1px solid rgba(255,255,255,.75);outline-offset:-2px;border-radius:24px;padding:24px 20px;margin:4px -6px 22px;
 box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 20px 50px -28px rgba(0,0,0,.35)}
-.cle::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.66))}
+.cle::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.6))}
 .aura{position:absolute;inset:0;z-index:-2;pointer-events:none;contain:paint;will-change:transform;
-background:radial-gradient(34% 30% at 22% 18%,rgba(10,10,10,.32),transparent),radial-gradient(32% 30% at 82% 62%,rgba(10,10,10,.24),transparent),radial-gradient(26% 24% at 46% 92%,rgba(10,10,10,.2),transparent);
-animation:aura 22s ease-in-out infinite alternate}
-.aura.pause{animation-play-state:paused}
+background:radial-gradient(24% 22% at 30% 30%,rgba(10,10,10,.46),transparent),radial-gradient(23% 22% at 70% 62%,rgba(10,10,10,.36),transparent),radial-gradient(18% 16% at 46% 80%,rgba(10,10,10,.3),transparent);
+animation:aura 14s ease-in-out infinite alternate}
+.aura.pause,.aura.cache{animation-play-state:paused}
 @keyframes aura{0%{transform:translate3d(-6%,-4%,0) scale(1)}50%{transform:translate3d(5%,4%,0) scale(1.1)}100%{transform:translate3d(-3%,6%,0) scale(.95)}}
 .cle h2{font-size:22px;margin-bottom:14px}
 .cle ol>li{font-size:17px;margin-bottom:16px}
 .cle p:has(>strong:first-child){margin-top:14px}
-.cle ul li{font-size:15px;color:var(--gris)}
+.cle ul li{font-size:16px;color:var(--gris)}
+#faits li a{display:inline-block;padding:6px 2px;margin:-6px 0}
+.cle li::marker{color:var(--gris)}
 /* index : la liste */
 .liste{padding:6px}
 .liste ol{list-style:none;padding:0}
 .liste li{margin:0;animation:monte-o .4s var(--doux) both,monte-t .6s var(--ressort) both;animation-delay:calc(var(--i)*30ms)}
-.carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:16px;color:var(--noir);text-decoration:none;
+.carte{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 14px;border-radius:16px;color:var(--noir);text-decoration:none;contain:layout paint;
 transition:transform .5s var(--ressort),background-color .25s var(--doux)}
 .liste li+li{border-top:1px solid var(--trait)}
 @media (hover:hover){.carte:hover{background:rgba(255,255,255,.7);transform:translate3d(0,-2px,0)}}
 .carte:active{transform:scale(.975);transition-duration:.12s}
 .nom{font-size:19px;font-weight:650;letter-spacing:-.01em}
-.nb{font-size:14px;color:var(--gris-clair);align-self:center;white-space:nowrap}
+.nb{font-size:15px;color:var(--gris-clair);align-self:center;white-space:nowrap}
 .nb::after{content:" →"}
-.fait{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--gris)}
+.fait{grid-column:1/-1;font-size:16px;line-height:1.45;color:var(--gris)}
 footer{margin-top:20px;padding:0 4px;font-size:14px;color:var(--gris-clair)}
 /* entrées : position en ressort, opacité en douceur */
 .tete,.cle{animation:monte-o .4s var(--doux) both,monte-t .6s var(--ressort) both}
@@ -88,4 +90,4 @@ footer{margin-top:20px;padding:0 4px;font-size:14px;color:var(--gris-clair)}
 <body><main><header class="tete"><p class="sur">Décembre 2026</p><h1>Dix dossiers marques</h1>
 <p class="intro">Propriété, fabrication, prix, coût, litiges. Faits sourcés seulement : chaque fait a son lien. Sous chaque marque, le fait le plus surprenant.</p></header>
 <section class="liste cle"><div class="aura" aria-hidden="true"></div><ol><li style="--i:0"><a class="carte" href="adidas.html"><span class="nom">adidas</span><span class="fait">En 2024, la vente du stock Yeezy a rapporté environ 650 M€ de revenus et environ 200 M€ de résultat opérationnel, soit environ 15 % du résultat opérationnel 2024 (1 337 M€, calcul sur les chiffres du rapport)</span><span class="nb">7 sources</span></a></li><li style="--i:1"><a class="carte" href="asics.html"><span class="nom">Asics</span><span class="fait">SportStyle et Onitsuka Tiger ont chacun dépassé 100 Md¥ de CA en 2025, avec plus de 40 % de croissance, et des marges de catégorie de 29,3 % et 37,7 %, supérieures aux 17,6 % du groupe.</span><span class="nb">8 sources</span></a></li><li style="--i:2"><a class="carte" href="salomon.html"><span class="nom">Salomon</span><span class="fait">Une marque de ski d'Annecy appartient aujourd'hui à une société cotée à New York dont le premier actionnaire est le chinois ANTA Sports (41,7 %).</span><span class="nb">13 sources</span></a></li><li style="--i:3"><a class="carte" href="carhartt-wip.html"><span class="nom">Carhartt WIP</span><span class="fait">Sur 2 300 employés, 1 200 travaillent dans 3 sites de production détenus par le groupe WIP à Monastir (Tunisie), hub ouvert dès 1993, alors que la marque est vendue comme américaine.</span><span class="nb">14 sources</span></a></li><li style="--i:4"><a class="carte" href="new-balance.html"><span class="nom">New Balance</span><span class="fait">La règle FTC n'interdit pas l'étiquette à 70 % : un contenu américain partiel peut être affiché si la part est dite clairement (« 60 % U.S. content » en exemple) ; le litige porte sur la clarté de la mention « 70 % domestic value », pas sur le chiffre lui-même</span><span class="nb">16 sources</span></a></li><li style="--i:5"><a class="carte" href="on.html"><span class="nom">On (On Holding AG)</span><span class="fait">Environ 90 % des chaussures On sont fabriquées au Vietnam, alors que le 20-F dit que tous les produits sont « conçus en Suisse » ; la marque se présente comme suisse</span><span class="nb">13 sources</span></a></li><li style="--i:6"><a class="carte" href="casio.html"><span class="nom">Casio (angle G-Shock)</span><span class="fait">Le prix FR de la DW-5600E reste à 99,90 € en 2019, 2020 et 2025, alors que les prix à la consommation ont monté d'environ 17 % entre 2019 et 2025 (calcul).</span><span class="nb">14 sources</span></a></li><li style="--i:7"><a class="carte" href="diadora.html"><span class="nom">Diadora</span><span class="fait">La ligne « Made in Italy » de Caerano représente environ 8 % du chiffre d'affaires et environ 13 000 paires en 2022 ; la grande majorité des chaussures vient donc d'ailleurs (28 % de la production en Europe en 2022).</span><span class="nb">16 sources</span></a></li><li style="--i:8"><a class="carte" href="arte-antwerp.html"><span class="nom">Arte Antwerp</span><span class="fait">La marge brute de la société est passée de 0,27 M€ en 2020 à 4,30 M€ en 2025, avec 25,5 équivalents temps plein.</span><span class="nb">9 sources</span></a></li><li style="--i:9"><a class="carte" href="human-with-attitude.html"><span class="nom">Human With Attitude (HWA)</span><span class="fait">L'éditeur du site est une Sarl d'Argenteuil créée en 2007 (URBAN LUX, commerce de gros d'habillement), pas une société parisienne récente, alors que la marque se dit « née à Paris ».</span><span class="nb">6 sources</span></a></li></ol></section>
-<footer><p>116 sources au total. Les prix du jour de certaines marques n'ont pas pu être lus (sites fermés aux robots) : c'est écrit dans chaque dossier. Les verdicts sont des avis à relire.</p></footer></main><script>(()=>{const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("pause",!x.isIntersecting)));document.querySelectorAll(".aura").forEach(a=>io.observe(a))})()</script></body></html>
+<footer><p>116 sources au total. Les prix du jour de certaines marques n'ont pas pu être lus (sites fermés aux robots) : c'est écrit dans chaque dossier. Les verdicts sont des avis à relire.</p></footer></main><script>(()=>{const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle("pause",!x.isIntersecting)));document.querySelectorAll(".aura").forEach(a=>io.observe(a));document.addEventListener("visibilitychange",()=>document.querySelectorAll(".aura").forEach(a=>a.classList.toggle("cache",document.hidden)))})()</script></body></html>
